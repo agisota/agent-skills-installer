@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "gitCommitHash": "ae6aa7e4ef2deadaac5f1f80478a6e3843c1c1f5",
-  "generatedAt": "2026-07-20T19:55:03.367Z",
+  "generatedAt": "2026-07-20T20:01:00.288Z",
   "files": {
     ".github/workflows/ci.yml": {
       "filePath": ".github/workflows/ci.yml",
@@ -45,7 +45,7 @@
     },
     "install.sh": {
       "filePath": "install.sh",
-      "contentHash": "946b76dd6b8fded182dc7b5130136096f424211ed7ae69913ef71733d8ff70a8",
+      "contentHash": "d3a1e6daa4b6783a37849aeb3455853187d28af9914e7976060b746d304d6dda",
       "functions": [
         {
           "name": "bootstrap",
@@ -87,7 +87,7 @@
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 219,
+      "totalLines": 218,
       "hasStructuralAnalysis": true
     },
     "mise.toml": {
@@ -168,8 +168,18 @@
     },
     "scripts/check.mjs": {
       "filePath": "scripts/check.mjs",
-      "contentHash": "7cad4215cae28fa6b7378317722b67ea05918e0aa0be71ffd9df25e4b6f0d386",
-      "functions": [],
+      "contentHash": "c37e18d584d13bdd49b320c5c502989abc02c98f00508ac8a85de5e7a25b3101",
+      "functions": [
+        {
+          "name": "alphabetically",
+          "params": [
+            "left",
+            "right"
+          ],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
       "classes": [],
       "imports": [
         {
@@ -192,7 +202,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 58,
+      "totalLines": 59,
       "hasStructuralAnalysis": true
     },
     "scripts/install-omp.mjs": {
@@ -674,7 +684,7 @@
     },
     "scripts/manifest-rows.mjs": {
       "filePath": "scripts/manifest-rows.mjs",
-      "contentHash": "7bc361438d60a052c0c22d1792615dc89d72d083a70a9db7dcfe37b3ba2906cb",
+      "contentHash": "907a44a4f32d325548319bdc87459068b3d126d27e1cb4c037d4545afa7f2fd2",
       "functions": [],
       "classes": [],
       "imports": [
@@ -686,7 +696,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 14,
+      "totalLines": 15,
       "hasStructuralAnalysis": true
     },
     "scripts/sync-upstreams.mjs": {
@@ -823,7 +833,7 @@
     },
     "scripts/test-catalog.mjs": {
       "filePath": "scripts/test-catalog.mjs",
-      "contentHash": "b6b57ce6884946f3a134428455ac4045ef33090b3783ac3048de38a79a55dec3",
+      "contentHash": "d99d1bc75d52cbe5761400ea0f3f4fdf33a8691047ad7fe180d237fa8b2c5b6d",
       "functions": [
         {
           "name": "run",
@@ -880,7 +890,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 103,
+      "totalLines": 91,
       "hasStructuralAnalysis": true
     },
     "scripts/test-policy.mjs": {

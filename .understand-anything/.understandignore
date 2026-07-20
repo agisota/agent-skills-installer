@@ -1,4 +1,6 @@
 # Runtime state and local metadata are not part of the installer architecture.
 .omc/
 .understand-anything/
+.build/
 .DS_Store
+.build/

@@ -20,7 +20,8 @@ if (manifest.schemaVersion !== 2) problems.push("manifest schemaVersion must be 
 if (new Set(ids).size !== ids.length) problems.push("manifest source ids must be unique");
 if (new Set(names).size !== names.length) problems.push("lock runtime names must be unique");
 if (new Set(runtimeIds).size !== runtimeIds.length) problems.push("runtime ids must be unique");
-if (JSON.stringify(runtimeIds.toSorted()) !== JSON.stringify(implementedRuntimeIds.toSorted())) problems.push("manifest runtimes differ from implemented adapters");
+const alphabetically = (left, right) => left.localeCompare(right);
+if (JSON.stringify(runtimeIds.toSorted(alphabetically)) !== JSON.stringify(implementedRuntimeIds.toSorted(alphabetically))) problems.push("manifest runtimes differ from implemented adapters");
 if (lock.sources.length !== manifest.sources.length) problems.push("lock source count differs from manifest");
 const manifestSha256 = createHash("sha256").update(JSON.stringify(manifest)).digest("hex");
 if (lock.manifestSha256 !== manifestSha256) problems.push("lock was generated from a different manifest");

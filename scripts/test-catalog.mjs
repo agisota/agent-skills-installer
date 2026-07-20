@@ -19,25 +19,13 @@ async function run(file, args, options = {}) {
 }
 
 try {
-  const manifestPath = join(temp, "manifest.json");
-  const fixtureManifest = {
-    schemaVersion: 1,
-    sources: [
-      { id: "skills", kind: "skill", upstream: "https://github.com/example/skills", contentRoots: ["skills"] },
-      { id: "runtime-only", kind: "runtime", upstream: "https://github.com/example/runtime", contentRoots: [] }
-    ]
-  };
-  await writeFile(manifestPath, JSON.stringify(fixtureManifest));
+  const installRows = (await run("scripts/manifest-rows.mjs", [])).stdout.trim().split("\n");
+  assert.ok(installRows.includes("superpowers\thttps://github.com/obra/superpowers"));
+  assert.ok(!installRows.some(row => row.startsWith("graphify\t")));
 
-  const installRows = (await run("scripts/manifest-rows.mjs", [manifestPath])).stdout.trim().split("\n");
-  assert.deepEqual(installRows, ["skills\thttps://github.com/example/skills"]);
-
-  const listRows = (await run("scripts/manifest-rows.mjs", [manifestPath, "--list"])).stdout.trim().split("\n");
-  assert.deepEqual(listRows, [
-    "KEY\tTYPE\tUPSTREAM",
-    "skills\tskill\thttps://github.com/example/skills",
-    "runtime-only\truntime\thttps://github.com/example/runtime"
-  ]);
+  const listRows = (await run("scripts/manifest-rows.mjs", ["--list"])).stdout.trim().split("\n");
+  assert.equal(listRows[0], "KEY\tTYPE\tUPSTREAM");
+  assert.ok(listRows.some(row => row.startsWith("graphify\truntime\t")));
 
   const lockPath = join(temp, "skills.lock.json");
   const commit = "a".repeat(40);

@@ -41,7 +41,6 @@ if [ -z "$script_dir" ] || [ ! -f "$script_dir/skills.manifest.json" ]; then
   bootstrap
 fi
 
-manifest="$script_dir/skills.manifest.json"
 locked="$script_dir/skills.lock.json"
 js_runtime="${AGENT_SKILLS_JS_RUNTIME:-}"
 agent="omp"
@@ -113,7 +112,7 @@ ensure_runtime_prerequisites() {
 
 list_sources() {
   ensure_js_runtime
-  "$js_runtime" "$script_dir/scripts/manifest-rows.mjs" "$manifest" --list
+  "$js_runtime" "$script_dir/scripts/manifest-rows.mjs" --list
 }
 
 while [ "$#" -gt 0 ]; do
@@ -215,4 +214,4 @@ while IFS=$'\t' read -r id upstream; do
   else
     npx -y skills add "$upstream" --skill '*' --global --agent "$agent" --yes
   fi
-done < <("$js_runtime" "$mapfile_cmd" "$manifest")
+done < <("$js_runtime" "$mapfile_cmd")

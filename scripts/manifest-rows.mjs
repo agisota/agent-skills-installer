@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFile } from "node:fs/promises";
-const manifest = JSON.parse(await readFile(process.argv[2], "utf8"));
+const manifestUrl = new URL("../skills.manifest.json", import.meta.url);
+const manifest = JSON.parse(await readFile(manifestUrl, "utf8"));
 if (process.argv.includes("--list")) {
   process.stdout.write("KEY\tTYPE\tUPSTREAM\n");
   for (const source of manifest.sources) {

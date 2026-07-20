@@ -16,7 +16,7 @@
       "mise"
     ],
     "description": "Curated multi-agent skill installer with live upstream synchronization, immutable lock snapshots, and a dedicated safe OMP installation adapter.",
-    "analyzedAt": "2026-07-20T19:54:12Z",
+    "analyzedAt": "2026-07-20T19:59:14Z",
     "gitCommitHash": "ae6aa7e4ef2deadaac5f1f80478a6e3843c1c1f5"
   },
   "nodes": [
@@ -158,7 +158,7 @@
       "type": "file",
       "name": "manifest-rows.mjs",
       "filePath": "scripts/manifest-rows.mjs",
-      "summary": "Small manifest reader that emits catalog rows for listing and generic npx-based installation paths.",
+      "summary": "Self-contained canonical-manifest reader that emits catalog rows for listing and generic npx-based installation paths.",
       "tags": [
         "manifest",
         "catalog",
@@ -278,7 +278,7 @@
       "type": "file",
       "name": "test-catalog.mjs",
       "filePath": "scripts/test-catalog.mjs",
-      "summary": "Integration-style catalog checks for manifest rendering, source selection, and deterministic winners across real name-collision groups.",
+      "summary": "Integration-style catalog checks against the canonical manifest for listing, runtime exclusion, source selection, and deterministic winners across real name-collision groups.",
       "tags": [
         "test",
         "catalog",
