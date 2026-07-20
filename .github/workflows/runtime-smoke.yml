@@ -1,0 +1,36 @@
+name: weekly GStack runtime smoke
+
+on:
+  schedule:
+    - cron: "23 3 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gstack-chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Install locked GStack and launch Chromium
+        run: node scripts/runtime-smoke.mjs --output-dir "$RUNNER_TEMP/gstack-runtime-smoke"
+      - name: Publish smoke summary
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/gstack-runtime-smoke/gstack-runtime-smoke.md"; then
+            cat "$RUNNER_TEMP/gstack-runtime-smoke/gstack-runtime-smoke.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload smoke evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gstack-runtime-smoke
+          path: ${{ runner.temp }}/gstack-runtime-smoke
+          if-no-files-found: error
+          retention-days: 30

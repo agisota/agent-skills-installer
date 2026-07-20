@@ -7,14 +7,39 @@ run = "./install.sh --sync"
 [tasks.check]
 run = [
   "bash -n install.sh",
+  "bash -n scripts/install-launchd.sh",
+  "bash -n scripts/run-scheduled-job.sh",
+  "shellcheck -e SC2329 install.sh scripts/install-launchd.sh scripts/run-scheduled-job.sh tests/bootstrap-checksum.sh tests/launchd-automations.sh",
   "node --check scripts/sync-upstreams.mjs",
   "node --check scripts/catalog-policy.mjs",
   "node --check scripts/install-utils.mjs",
   "node --check scripts/install-omp.mjs",
   "node --check scripts/install-runtimes.mjs",
+  "node --check scripts/license-monitor.mjs",
+  "node --check scripts/runtime-smoke-lib.mjs",
+  "node --check scripts/runtime-smoke.mjs",
+  "node --check scripts/build-release.mjs",
   "node --check scripts/verify-omp.mjs",
   "node scripts/check.mjs",
   "node scripts/test-policy.mjs",
   "node scripts/test-catalog.mjs",
-  "./install.sh --agent omp --skills --locked --only thinking-partner --dry-run"
+  "node scripts/test-license-monitor.mjs",
+  "node scripts/test-runtime-smoke.mjs",
+  "node scripts/test-release.mjs",
+  "bash tests/bootstrap-checksum.sh",
+  "bash tests/launchd-automations.sh",
+  "./install.sh --agent omp --skills --locked --only thinking-partner --dry-run",
+  "./install.sh --agent omp --all --locked --include-unlicensed --dry-run"
 ]
+
+[tasks.runtime-smoke]
+run = "node scripts/runtime-smoke.mjs"
+
+[tasks.license-monitor]
+run = "node scripts/license-monitor.mjs"
+
+[tasks.release-test]
+run = "node scripts/test-release.mjs"
+
+[tasks.automations-dry-run]
+run = "./scripts/install-launchd.sh --dry-run"

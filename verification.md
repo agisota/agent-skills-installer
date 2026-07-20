@@ -33,7 +33,13 @@ OMP_DISCOVERY_OK 1268
 runtime plan, including unlicensed Dreaming
 WOULD_INSTALL adapters=8
 
-mise, actionlint, shellcheck, PowerShell parse/adapter, git diff --check
+isolated locked GStack runtime smoke
+RUNTIME_SMOKE_OK links=54 chromium=145.0.7632.6
+
+license baseline monitor
+LICENSE_MONITOR_OK new=0 known=13 resolved=0 safe=48
+
+mise, CircleCI config validate, actionlint, shellcheck, PowerShell parse/adapter, git diff --check
 exit 0
 ```
 
@@ -59,9 +65,9 @@ exit 0
 ## Remaining external gap
 
 - GitHub Actions jobs cannot start while the repository owner's account is
-  locked for a billing issue. The workflow and scheduled updater are published,
-  but GitHub reports zero executed steps until billing is unlocked.
-- Network-heavy runtime installation, especially the GStack Chromium build, is
-  intentionally separate from the static 1268-skill gate. Adapter dry-run,
-  ownership, ref override, Fibery config receipt, and failure paths are locally
-  verified.
+  locked for a billing issue. CircleCI is the external compute fallback;
+  GitHub remains the Git host and commit-status surface.
+- The network-heavy GStack smoke is proven locally against locked commit
+  `a3259400a366593e0c909dd9ac3e59752efd2488`: 54/54 links and a real headless
+  Chromium launch. The first CircleCI run remains external evidence until the
+  project is onboarded after this config reaches `main`.

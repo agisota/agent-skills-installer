@@ -1,0 +1,80 @@
+name: upstream-license-monitor
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: upstream-license-monitor-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+
+      - name: Refresh upstream license evidence
+        run: |
+          mkdir -p "$RUNNER_TEMP/upstream-sync"
+          node scripts/sync-upstreams.mjs --output-dir "$RUNNER_TEMP/upstream-sync"
+
+      - name: Compare with reviewed baseline
+        id: monitor
+        run: |
+          set +e
+          node scripts/license-monitor.mjs \
+            --lock "$RUNNER_TEMP/upstream-sync/skills.lock.json" \
+            --baseline license-baseline.json \
+            --report-dir "$RUNNER_TEMP/license-monitor"
+          exit_code=$?
+          set -e
+          if [ "$exit_code" -ne 0 ] && [ "$exit_code" -ne 2 ]; then
+            exit "$exit_code"
+          fi
+          echo "exit_code=$exit_code" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/license-monitor/license-monitor.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Notify only when the risk set changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ALERT: ${{ steps.monitor.outputs.exit_code }}
+          TITLE: "License source alert: UNKNOWN/unlicensed changes"
+        run: |
+          report="$RUNNER_TEMP/license-monitor/license-monitor.md"
+          issue_number="$(gh issue list --state all --limit 100 --json number,title \
+            --jq '.[] | select(.title == env.TITLE) | .number' | head -n 1)"
+
+          if [ "$ALERT" = "2" ]; then
+            fingerprint="$(jq -c '.newRisks | map({upstream, sourceIds, risks})' \
+              "$RUNNER_TEMP/license-monitor/license-monitor.json" | sha256sum | cut -d ' ' -f 1)"
+            marker="<!-- license-monitor:$fingerprint -->"
+            body="$(printf '%s\n\n%s\n' "$(cat "$report")" "$marker")"
+
+            if [ -z "$issue_number" ]; then
+              gh issue create --title "$TITLE" --body "$body"
+            else
+              if [ "$(gh issue view "$issue_number" --json state --jq .state)" = "CLOSED" ]; then
+                gh issue reopen "$issue_number"
+              fi
+              if ! gh issue view "$issue_number" --json body --jq .body | grep -Fq "$marker"; then
+                gh issue comment "$issue_number" --body "$body"
+                gh issue edit "$issue_number" --body "$body"
+              fi
+            fi
+          elif [ -n "$issue_number" ] && [ "$(gh issue view "$issue_number" --json state --jq .state)" = "OPEN" ]; then
+            gh issue comment "$issue_number" --body "No new UNKNOWN/unlicensed sources remain relative to the reviewed baseline."
+            gh issue close "$issue_number"
+          fi

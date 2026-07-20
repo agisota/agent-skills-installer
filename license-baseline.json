@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-20T19:48:05.945Z",
+  "sources": [
+    {
+      "id": "superpowers",
+      "upstream": "https://github.com/obra/superpowers",
+      "risks": []
+    },
+    {
+      "id": "understand-anything",
+      "upstream": "https://github.com/Egonex-AI/Understand-Anything",
+      "risks": []
+    },
+    {
+      "id": "oh-my-claudecode",
+      "upstream": "https://github.com/Yeachan-Heo/oh-my-claudecode",
+      "risks": []
+    },
+    {
+      "id": "oh-my-codex",
+      "upstream": "https://github.com/Yeachan-Heo/oh-my-codex",
+      "risks": [
+        "UNKNOWN"
+      ]
+    },
+    {
+      "id": "open-dynamic-workflows",
+      "upstream": "https://github.com/xz1220/open-dynamic-workflows",
+      "risks": []
+    },
+    {
+      "id": "thinking-partner",
+      "upstream": "https://github.com/mattnowdev/thinking-partner",
+      "risks": []
+    },
+    {
+      "id": "ultragoal",
+      "upstream": "https://github.com/morphaxl/ultragoal",
+      "risks": []
+    },
+    {
+      "id": "last30days-skill",
+      "upstream": "https://github.com/mvanhorn/last30days-skill",
+      "risks": []
+    },
+    {
+      "id": "reverse-skill",
+      "upstream": "https://github.com/zhaoxuya520/reverse-skill",
+      "risks": []
+    },
+    {
+      "id": "mattpocock-skills",
+      "upstream": "https://github.com/mattpocock/skills",
+      "risks": []
+    },
+    {
+      "id": "taste-skill",
+      "upstream": "https://github.com/Leonxlnx/taste-skill",
+      "risks": []
+    },
+    {
+      "id": "shadcn-improve",
+      "upstream": "https://github.com/shadcn/improve",
+      "risks": []
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "upstream": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "risks": []
+    },
+    {
+      "id": "graphify",
+      "upstream": "https://github.com/Graphify-Labs/graphify",
+      "risks": []
+    },
+    {
+      "id": "gstack",
+      "upstream": "https://github.com/garrytan/gstack",
+      "risks": []
+    },
+    {
+      "id": "addyosmani-agent-skills",
+      "upstream": "https://github.com/addyosmani/agent-skills",
+      "risks": []
+    },
+    {
+      "id": "ConardLi-garden-skills",
+      "upstream": "https://github.com/ConardLi/garden-skills",
+      "risks": []
+    },
+    {
+      "id": "phuryn-pm-skills",
+      "upstream": "https://github.com/phuryn/pm-skills",
+      "risks": []
+    },
+    {
+      "id": "kepano-obsidian-skills",
+      "upstream": "https://github.com/kepano/obsidian-skills",
+      "risks": []
+    },
+    {
+      "id": "alirezarezvani-claude-skills",
+      "upstream": "https://github.com/alirezarezvani/claude-skills",
+      "risks": []
+    },
+    {
+      "id": "hermes-bundled",
+      "upstream": "https://github.com/NousResearch/hermes-agent",
+      "risks": []
+    },
+    {
+      "id": "hermes-optional",
+      "upstream": "https://github.com/NousResearch/hermes-agent",
+      "risks": []
+    },
+    {
+      "id": "oh-my-pi-internal",
+      "upstream": "https://github.com/can1357/oh-my-pi",
+      "risks": []
+    },
+    {
+      "id": "witt-oh-my-hermes",
+      "upstream": "https://github.com/witt3rd/oh-my-hermes",
+      "risks": []
+    },
+    {
+      "id": "rlaope-oh-my-hermes",
+      "upstream": "https://github.com/rlaope/oh-my-hermes",
+      "risks": []
+    },
+    {
+      "id": "gbrain",
+      "upstream": "https://github.com/garrytan/gbrain",
+      "risks": []
+    },
+    {
+      "id": "lark-cli",
+      "upstream": "https://github.com/larksuite/cli",
+      "risks": []
+    },
+    {
+      "id": "obsidian-plugin-development",
+      "upstream": "https://github.com/gapmiss/obsidian-plugin-skill",
+      "risks": []
+    },
+    {
+      "id": "obsidian-wiki",
+      "upstream": "https://github.com/Ar9av/obsidian-wiki",
+      "risks": []
+    },
+    {
+      "id": "notion-cli",
+      "upstream": "https://github.com/makenotion/skills",
+      "risks": []
+    },
+    {
+      "id": "notion-workflows",
+      "upstream": "https://github.com/openai/skills",
+      "risks": [
+        "UNKNOWN"
+      ]
+    },
+    {
+      "id": "emil-animation-design",
+      "upstream": "https://github.com/emilkowalski/skills",
+      "risks": []
+    },
+    {
+      "id": "impeccable",
+      "upstream": "https://github.com/pbakaus/impeccable",
+      "risks": []
+    },
+    {
+      "id": "markdown-viewer",
+      "upstream": "https://github.com/markdown-viewer/skills",
+      "risks": [
+        "UNLICENSED",
+        "UNKNOWN"
+      ]
+    },
+    {
+      "id": "context7",
+      "upstream": "https://github.com/upstash/context7",
+      "risks": []
+    },
+    {
+      "id": "google-workspace",
+      "upstream": "https://github.com/googleworkspace/cli",
+      "risks": []
+    },
+    {
+      "id": "vercel-academy-skills",
+      "upstream": "https://github.com/vercel-labs/academy-skills",
+      "risks": [
+        "UNLICENSED",
+        "UNKNOWN"
+      ]
+    },
+    {
+      "id": "vercel-agent-browser",
+      "upstream": "https://github.com/vercel-labs/agent-browser",
+      "risks": []
+    },
+    {
+      "id": "vercel-agent-skills",
+      "upstream": "https://github.com/vercel-labs/agent-skills",
+      "risks": [
+        "UNLICENSED",
+        "UNKNOWN"
+      ]
+    },
+    {
+      "id": "vercel-autoship",
+      "upstream": "https://github.com/vercel-labs/autoship",
+      "risks": []
+    },
+    {
+      "id": "vercel-before-and-after",
+      "upstream": "https://github.com/vercel-labs/before-and-after",
+      "risks": [
+        "UNKNOWN"
+      ]
+    },
+    {
+      "id": "vercel-github-tools",
+      "upstream": "https://github.com/vercel-labs/github-tools",
+      "risks": []
+    },
+    {
+      "id": "vercel-konsistent",
+      "upstream": "https://github.com/vercel-labs/konsistent",
+      "risks": []
+    },
+    {
+      "id": "vercel-native",
+      "upstream": "https://github.com/vercel-labs/native",
+      "risks": []
+    },
+    {
+      "id": "vercel-nostics",
+      "upstream": "https://github.com/vercel-labs/nostics",
+      "risks": []
+    },
+    {
+      "id": "vercel-phase",
+      "upstream": "https://github.com/vercel-labs/phase",
+      "risks": []
+    },
+    {
+      "id": "vercel-geist-learning-lab",
+      "upstream": "https://github.com/vercel-labs/skill-geist-learning-labs",
+      "risks": [
+        "UNLICENSED",
+        "UNKNOWN"
+      ]
+    },
+    {
+      "id": "vercel-remotion-geist",
+      "upstream": "https://github.com/vercel-labs/skill-remotion-geist",
+      "risks": [
+        "UNLICENSED",
+        "UNKNOWN"
+      ]
+    },
+    {
+      "id": "vercel-skills-cli",
+      "upstream": "https://github.com/vercel-labs/skills",
+      "risks": [
+        "UNKNOWN"
+      ]
+    },
+    {
+      "id": "vercel-slack-agent",
+      "upstream": "https://github.com/vercel-labs/slack-agent-skill",
+      "risks": []
+    },
+    {
+      "id": "vercel-kb-skills",
+      "upstream": "https://github.com/vercel-labs/vercel-kb-skills",
+      "risks": []
+    },
+    {
+      "id": "vercel-zero",
+      "upstream": "https://github.com/vercel-labs/zerolang",
+      "risks": []
+    },
+    {
+      "id": "vercel-chat-sdk",
+      "upstream": "https://github.com/vercel/chat",
+      "risks": []
+    },
+    {
+      "id": "vercel-flags",
+      "upstream": "https://github.com/vercel/flags",
+      "risks": []
+    },
+    {
+      "id": "vercel-microfrontends",
+      "upstream": "https://github.com/vercel/microfrontends",
+      "risks": []
+    },
+    {
+      "id": "vercel-sandbox",
+      "upstream": "https://github.com/vercel/sandbox",
+      "risks": []
+    },
+    {
+      "id": "vercel-shop",
+      "upstream": "https://github.com/vercel/shop",
+      "risks": []
+    },
+    {
+      "id": "vercel-plugin",
+      "upstream": "https://github.com/vercel/vercel-plugin",
+      "risks": []
+    },
+    {
+      "id": "simonw-skills",
+      "upstream": "https://github.com/simonw/skills",
+      "risks": [
+        "UNLICENSED",
+        "UNKNOWN"
+      ]
+    },
+    {
+      "id": "firecrawl-cli",
+      "upstream": "https://github.com/firecrawl/cli",
+      "risks": [
+        "UNLICENSED",
+        "UNKNOWN"
+      ]
+    },
+    {
+      "id": "apify-agent-skills",
+      "upstream": "https://github.com/apify/agent-skills",
+      "risks": [
+        "UNLICENSED",
+        "UNKNOWN"
+      ]
+    },
+    {
+      "id": "grandamenium-dream-skill",
+      "upstream": "https://github.com/grandamenium/dream-skill",
+      "risks": [
+        "UNLICENSED",
+        "UNKNOWN"
+      ]
+    }
+  ]
+}

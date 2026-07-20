@@ -1,0 +1,133 @@
+version: 2.1
+
+jobs:
+  check:
+    docker:
+      - image: cimg/node:22.14
+    steps:
+      - checkout
+      - run:
+          name: Install shellcheck
+          command: |
+            sudo apt-get update
+            sudo apt-get install -y shellcheck
+            sudo npm install -g bun@1.3.14
+      - run:
+          name: Provider-neutral installer checks
+          command: |
+            bash -n install.sh
+            bash -n scripts/install-launchd.sh
+            bash -n scripts/run-scheduled-job.sh
+            shellcheck -e SC2329 install.sh scripts/install-launchd.sh scripts/run-scheduled-job.sh tests/bootstrap-checksum.sh tests/launchd-automations.sh
+            node --check scripts/sync-upstreams.mjs
+            node --check scripts/catalog-policy.mjs
+            node --check scripts/install-utils.mjs
+            node --check scripts/install-omp.mjs
+            node --check scripts/install-runtimes.mjs
+            node --check scripts/license-monitor.mjs
+            node --check scripts/runtime-smoke-lib.mjs
+            node --check scripts/runtime-smoke.mjs
+            node --check scripts/build-release.mjs
+            node --check scripts/verify-omp.mjs
+            node scripts/check.mjs
+            node scripts/test-policy.mjs
+            node scripts/test-catalog.mjs
+            node scripts/test-license-monitor.mjs
+            node scripts/test-runtime-smoke.mjs
+            node scripts/test-release.mjs
+            bash tests/bootstrap-checksum.sh
+            bash tests/launchd-automations.sh
+            ./install.sh --list
+            ./install.sh --agent omp --skills --locked --only thinking-partner --dry-run
+            ./install.sh --agent omp --all --locked --include-unlicensed --dry-run
+      - run:
+          name: Locked OMP integration gate
+          command: |
+            test_home="$CIRCLE_WORKING_DIRECTORY/.circleci-tmp/omp-home"
+            sdk_root="$CIRCLE_WORKING_DIRECTORY/.circleci-tmp/omp-sdk"
+            HOME="$test_home" ./install.sh --agent omp --skills --locked --only thinking-partner
+            HOME="$test_home" node scripts/verify-omp.mjs
+            test -L "$test_home/.agents/skills/thinking-partner"
+            npm install --prefix "$sdk_root" --ignore-scripts --no-audit --no-fund @oh-my-pi/pi-coding-agent@17.0.5
+            discovery=$(HOME="$test_home" \
+              OMP_SMOKE_SDK="$sdk_root/node_modules/@oh-my-pi/pi-coding-agent/src/sdk.ts" \
+              node scripts/verify-omp.mjs)
+            printf '%s\n' "$discovery"
+            printf '%s\n' "$discovery" | grep -qx 'OMP_DISCOVERY_OK 1'
+
+            academy_home="$CIRCLE_WORKING_DIRECTORY/.circleci-tmp/academy-home"
+            HOME="$academy_home" ./install.sh --agent omp --skills --locked \
+              --only vercel-academy-skills --include-unlicensed
+            test -L "$academy_home/.agents/skills/academy"
+            grep -q '^name: academy$' "$academy_home/.agents/skills/academy/SKILL.md"
+
+            foreign="$test_home/foreign/user-owned"
+            mkdir -p "$(dirname "$foreign")"
+            touch "$foreign"
+            unlink "$test_home/.agents/skills/thinking-partner"
+            ln -s "$foreign" "$test_home/.agents/skills/thinking-partner"
+            set +e
+            HOME="$test_home" ./install.sh --agent omp --skills --locked --only thinking-partner
+            collision_rc=$?
+            set -e
+            test "$collision_rc" -eq 2
+            test "$(readlink "$test_home/.agents/skills/thinking-partner")" = "$foreign"
+
+  gstack-smoke:
+    docker:
+      - image: oven/bun:1.3.14
+    resource_class: large
+    steps:
+      - checkout
+      - run:
+          name: Locked GStack and real Chromium smoke
+          command: bun scripts/runtime-smoke.mjs --output-dir /tmp/gstack-runtime-smoke
+          no_output_timeout: 40m
+      - store_artifacts:
+          path: /tmp/gstack-runtime-smoke
+          destination: gstack-runtime-smoke
+
+  license-monitor:
+    docker:
+      - image: cimg/node:22.14
+    steps:
+      - checkout
+      - run:
+          name: Refresh upstream license evidence
+          command: node scripts/sync-upstreams.mjs --output-dir /tmp/upstream-sync
+          no_output_timeout: 30m
+      - run:
+          name: Detect new UNKNOWN or unlicensed sources
+          command: |
+            node scripts/license-monitor.mjs \
+              --lock /tmp/upstream-sync/skills.lock.json \
+              --baseline license-baseline.json \
+              --report-dir /tmp/license-monitor
+      - store_artifacts:
+          path: /tmp/license-monitor
+          destination: license-monitor
+
+workflows:
+  commit-check:
+    jobs:
+      - check
+
+  weekly-gstack-smoke:
+    triggers:
+      - schedule:
+          cron: "23 3 * * 0"
+          filters:
+            branches:
+              only: main
+    jobs:
+      - gstack-smoke
+
+  daily-license-monitor:
+    triggers:
+      - schedule:
+          cron: "17 4 * * *"
+          filters:
+            branches:
+              only: main
+    jobs:
+      - license-monitor

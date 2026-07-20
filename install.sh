@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="3.0.0"
+VERSION="3.1.0"
 REPOSITORY="agisota/agent-skills-installer"
 INSTALLER_REF="${INSTALLER_REF:-main}"
+INSTALLER_ARCHIVE_URL="${INSTALLER_ARCHIVE_URL:-}"
+INSTALLER_ARCHIVE_SHA256="${INSTALLER_ARCHIVE_SHA256:-}"
+INSTALLER_REQUIRE_CHECKSUM="${INSTALLER_REQUIRE_CHECKSUM:-0}"
 ORIGINAL_ARGS=("$@")
 
 script_source="${BASH_SOURCE[0]:-}"
@@ -18,14 +21,45 @@ bootstrap() {
   case "$INSTALLER_REF" in
     *[!A-Za-z0-9._/-]*|*..*) echo "error: unsafe INSTALLER_REF" >&2; exit 2;;
   esac
-  local temp archive extracted rc
+  if [ "$INSTALLER_REQUIRE_CHECKSUM" = "1" ] && [ -z "$INSTALLER_ARCHIVE_SHA256" ]; then
+    echo "error: INSTALLER_ARCHIVE_SHA256 is required" >&2
+    exit 2
+  fi
+  if [ -n "$INSTALLER_ARCHIVE_SHA256" ]; then
+    if [[ ! "$INSTALLER_ARCHIVE_SHA256" =~ ^[0-9A-Fa-f]{64}$ ]]; then
+      echo "error: INSTALLER_ARCHIVE_SHA256 must contain exactly 64 hexadecimal characters" >&2
+      exit 2
+    fi
+  fi
+  local temp archive extracted rc archive_url actual_sha
   temp=$(mktemp -d "${TMPDIR:-/tmp}/agent-skills-installer.XXXXXX")
   archive="$temp/source.tar.gz"
+  archive_url="$INSTALLER_ARCHIVE_URL"
+  if [ -z "$archive_url" ]; then
+    archive_url="https://codeload.github.com/$REPOSITORY/tar.gz/$INSTALLER_REF"
+  fi
   curl -fsSL --proto '=https' --tlsv1.2 \
-    "https://codeload.github.com/$REPOSITORY/tar.gz/$INSTALLER_REF" \
+    "$archive_url" \
     -o "$archive"
+  if [ -n "$INSTALLER_ARCHIVE_SHA256" ]; then
+    if command -v sha256sum >/dev/null 2>&1; then
+      actual_sha=$(sha256sum "$archive" | awk '{print $1}')
+    elif command -v shasum >/dev/null 2>&1; then
+      actual_sha=$(shasum -a 256 "$archive" | awk '{print $1}')
+    else
+      echo "error: sha256sum or shasum is required for checksum verification" >&2
+      rm -rf "$temp"
+      exit 1
+    fi
+    if [ "$(printf '%s' "$actual_sha" | tr '[:upper:]' '[:lower:]')" != "$(printf '%s' "$INSTALLER_ARCHIVE_SHA256" | tr '[:upper:]' '[:lower:]')" ]; then
+      echo "error: installer archive checksum mismatch" >&2
+      rm -rf "$temp"
+      exit 1
+    fi
+    echo "CHECKSUM_OK $actual_sha"
+  fi
   tar -xzf "$archive" -C "$temp"
-  extracted=$(find "$temp" -mindepth 1 -maxdepth 1 -type d -name 'agent-skills-installer-*' -print -quit)
+  extracted=$(find "$temp" -mindepth 1 -maxdepth 1 -type d -exec test -f '{}/skills.manifest.json' \; -print -quit)
   if [ -z "$extracted" ] || [ ! -f "$extracted/skills.manifest.json" ]; then
     echo "error: downloaded installer archive is incomplete" >&2
     rm -rf "$temp"
@@ -79,6 +113,9 @@ Environment:
   OMP_SKILLS_DIR               OMP-visible links (default ~/.agents/skills)
   AGENT_SKILLS_JS_RUNTIME      node or bun (auto-detected by default)
   INSTALLER_REF                bootstrap git ref (default main)
+  INSTALLER_ARCHIVE_URL        release archive URL (HTTPS only)
+  INSTALLER_ARCHIVE_SHA256     expected SHA-256 for immutable installation
+  INSTALLER_REQUIRE_CHECKSUM   set to 1 to reject unverified archives
 USAGE
 }
 

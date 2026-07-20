@@ -95,6 +95,45 @@ commit или содержимое изменились, workflow обновля
 `automation/upstream-sync` и создаёт один проверяемый PR. В `main` попадает
 только snapshot, прошедший CI.
 
+## Автоматические проверки
+
+- CircleCI является основным внешним CI, поэтому GitHub billing не блокирует
+  commit-check и scheduled jobs. GitHub остаётся Git-хостом и получает status.
+- Еженедельно workflow `weekly GStack runtime smoke` устанавливает locked
+  GStack в полностью изолированное окружение, проверяет 54 OMP-ссылки и реально
+  запускает headless Chromium. JSON/Markdown evidence хранится 30 дней.
+- Ежедневно `upstream license monitor` строит свежий lock и сравнивает его с
+  `license-baseline.json`. Известные риски не шумят; новый `UNKNOWN` или
+  `upstream-only` создаёт либо обновляет один GitHub Issue.
+- На macOS те же проверки работают без GitHub Actions через `launchd`:
+
+```bash
+./scripts/install-launchd.sh --dry-run
+./scripts/install-launchd.sh
+```
+
+Локальные расписания: GStack/Chromium — воскресенье в `04:17`, license monitor —
+ежедневно в `07:10` по локальному времени. Артефакты сохраняются в
+`~/.local/state/agent-skills-installer/automation`, логи — в
+`~/Library/Logs/agent-skills-installer`. Подробнее: [docs/automations.md](./docs/automations.md).
+
+## Immutable releases
+
+Каждый тег `vX.Y.Z` собирается из exact Git ref в воспроизводимый архив.
+Release содержит `SHA256SUMS` и `release.json`. Для полностью immutable
+установки используйте tagged `install.sh`, release asset и буквальный SHA-256:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/agisota/agent-skills-installer/vX.Y.Z/install.sh \
+  | INSTALLER_REF=vX.Y.Z \
+    INSTALLER_ARCHIVE_URL=https://github.com/agisota/agent-skills-installer/releases/download/vX.Y.Z/agent-skills-installer-vX.Y.Z.tar.gz \
+    INSTALLER_ARCHIVE_SHA256=<64-hex-from-SHA256SUMS> \
+    INSTALLER_REQUIRE_CHECKSUM=1 \
+    bash -s -- --agent omp --all --locked --include-unlicensed
+```
+
+Не подставляйте `main` в immutable-команду: branch остаётся намеренно mutable.
+
 ## Обновление каталога
 
 ```bash
