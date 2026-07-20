@@ -48,10 +48,19 @@ exit 0
 4. Daily synchronization includes lock, JSON/Markdown inventories, dated full
    list, and source catalog in one bot PR.
 
-## Remaining external evidence
+## Published evidence
 
-- GitHub Actions must pass on the published `main` commit.
-- The public `curl` command must be tested after push.
+- GitHub `main` serves the 62-source installer.
+- Public `raw.githubusercontent.com/main/install.sh` dry-run returned
+  `WOULD_INSTALL sources=60 skills=1268` and all 8 runtime adapters.
+- SonarCloud Quality Gate is green: Reliability A, Security A,
+  Maintainability A, duplicated lines 1.4%.
+
+## Remaining external gap
+
+- GitHub Actions jobs cannot start while the repository owner's account is
+  locked for a billing issue. The workflow and scheduled updater are published,
+  but GitHub reports zero executed steps until billing is unlocked.
 - Network-heavy runtime installation, especially the GStack Chromium build, is
   intentionally separate from the static 1268-skill gate. Adapter dry-run,
   ownership, ref override, Fibery config receipt, and failure paths are locally

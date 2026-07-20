@@ -16,7 +16,7 @@
       "mise"
     ],
     "description": "Curated multi-agent skill installer with live upstream synchronization, immutable lock snapshots, and a dedicated safe OMP installation adapter.",
-    "analyzedAt": "2026-07-20T19:59:14Z",
+    "analyzedAt": "2026-07-20T20:03:49Z",
     "gitCommitHash": "ae6aa7e4ef2deadaac5f1f80478a6e3843c1c1f5"
   },
   "nodes": [
@@ -64,11 +64,12 @@
       "type": "document",
       "name": "verification.md",
       "filePath": "verification.md",
-      "summary": "Records live source resolution, locked OMP installation evidence, debugging hypotheses, and the remaining publication gate.",
+      "summary": "Published evidence ledger for 62 sources, 1,268 OMP skills, eight runtime adapters, green SonarCloud quality, public main dry-runs, safety hypotheses, and the remaining GitHub billing execution gap.",
       "tags": [
         "documentation",
         "verification",
-        "evidence"
+        "published-evidence",
+        "quality-gate"
       ],
       "complexity": "moderate"
     },
