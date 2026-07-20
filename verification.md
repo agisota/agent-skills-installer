@@ -1,0 +1,58 @@
+# Verification
+
+Date: 20 July 2026
+
+## Result
+
+- Live upstream sources: 62
+- Raw `SKILL.md`: 2205
+- Installable OMP skills: 1268
+- Selected static source checkouts: 60
+- Runtime adapters: 8
+- Exact commits and per-skill SHA-256: `skills.lock.json`
+
+## Local release gate
+
+```text
+node scripts/check.mjs
+CHECK_OK sources=62 raw=2205 installable=1268
+
+node scripts/test-policy.mjs
+POLICY_TEST_OK
+
+node scripts/test-catalog.mjs
+CATALOG_TEST_OK profiles=5 collision_groups=69
+
+isolated HOME, full locked installation
+INSTALLED sources=60 updated=1268 managed=1268 collisions=0
+LINKS_OK 1268
+
+official @oh-my-pi/pi-coding-agent@17.0.5 SDK
+OMP_DISCOVERY_OK 1268
+
+runtime plan, including unlicensed Dreaming
+WOULD_INSTALL adapters=8
+
+mise, actionlint, shellcheck, PowerShell parse/adapter, git diff --check
+exit 0
+```
+
+## Verified safety hypotheses
+
+1. Collision variants preserve the upstream checkout and receive a generated,
+   namespaced `SKILL.md`; OMP discovered all 1268 runtime names.
+2. Unlicensed GitHub sources are excluded by default and require
+   `--include-unlicensed`; they are fetched directly from exact upstream commits.
+3. Managed links never overwrite regular files or foreign symlinks. The CI
+   regression expects exit code 2 and verifies that the foreign target survives.
+4. Daily synchronization includes lock, JSON/Markdown inventories, dated full
+   list, and source catalog in one bot PR.
+
+## Remaining external evidence
+
+- GitHub Actions must pass on the published `main` commit.
+- The public `curl` command must be tested after push.
+- Network-heavy runtime installation, especially the GStack Chromium build, is
+  intentionally separate from the static 1268-skill gate. Adapter dry-run,
+  ownership, ref override, Fibery config receipt, and failure paths are locally
+  verified.

@@ -1,0 +1,20 @@
+[tasks.list]
+run = "./install.sh --list"
+
+[tasks.sync]
+run = "./install.sh --sync"
+
+[tasks.check]
+run = [
+  "bash -n install.sh",
+  "node --check scripts/sync-upstreams.mjs",
+  "node --check scripts/catalog-policy.mjs",
+  "node --check scripts/install-utils.mjs",
+  "node --check scripts/install-omp.mjs",
+  "node --check scripts/install-runtimes.mjs",
+  "node --check scripts/verify-omp.mjs",
+  "node scripts/check.mjs",
+  "node scripts/test-policy.mjs",
+  "node scripts/test-catalog.mjs",
+  "./install.sh --agent omp --skills --locked --only thinking-partner --dry-run"
+]

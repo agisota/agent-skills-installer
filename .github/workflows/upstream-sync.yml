@@ -1,0 +1,104 @@
+name: daily-upstream-sync
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-upstream-sync-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+
+      - name: Synchronize and validate
+        run: |
+          node scripts/sync-upstreams.mjs
+          node scripts/check.mjs
+          bash -n install.sh
+          node --check scripts/sync-upstreams.mjs
+          node --check scripts/install-omp.mjs
+          node --check scripts/verify-omp.mjs
+          for script in \
+            scripts/catalog-policy.mjs \
+            scripts/install-utils.mjs \
+            scripts/install-runtimes.mjs; do
+            [ ! -f "$script" ] || node --check "$script"
+          done
+          node scripts/test-policy.mjs
+          node scripts/test-catalog.mjs
+
+      - name: Detect changes
+        id: changes
+        run: |
+          if git diff --quiet -- \
+            skills.lock.json \
+            skills-inventory.json \
+            skills-inventory.md \
+            skills-current.md \
+            skills-catalog.md; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish bot branch and create pull request
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="automation/upstream-sync"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            skills.lock.json \
+            skills-inventory.json \
+            skills-inventory.md \
+            skills-current.md \
+            skills-catalog.md
+          git commit -m "chore: sync upstream skills"
+
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            git fetch origin \
+              "refs/heads/$branch:refs/remotes/origin/$branch"
+          fi
+
+          gh auth setup-git
+          git push --force-with-lease origin \
+            "HEAD:refs/heads/$branch"
+
+          pr_number="$(gh pr list \
+            --base main \
+            --head "$branch" \
+            --state open \
+            --json number \
+            --jq '.[0].number // empty')"
+
+          if [ -z "$pr_number" ]; then
+            gh pr create \
+              --base main \
+              --head "$branch" \
+              --title "chore: sync upstream skills" \
+              --body "Automated daily upstream synchronization. CI must pass before merge."
+          fi

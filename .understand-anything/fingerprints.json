@@ -1,0 +1,1050 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "ae6aa7e4ef2deadaac5f1f80478a6e3843c1c1f5",
+  "generatedAt": "2026-07-20T19:55:03.367Z",
+  "files": {
+    ".github/workflows/ci.yml": {
+      "filePath": ".github/workflows/ci.yml",
+      "contentHash": "0165a4c5036268aceafb52ed82cbd07bb9616d65ea3582edd4436cb5b018fdd6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 96,
+      "hasStructuralAnalysis": true
+    },
+    ".github/workflows/upstream-sync.yml": {
+      "filePath": ".github/workflows/upstream-sync.yml",
+      "contentHash": "10abc1cb93705d49985efa5842bfed75e48bc90a6c483e15d6ea4ed1da4aa6b7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 105,
+      "hasStructuralAnalysis": true
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "5efd231ee56d02c9bb687f94793e9382a968702cb9f23345805b63a92026d9dd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 131,
+      "hasStructuralAnalysis": true
+    },
+    "install.ps1": {
+      "filePath": "install.ps1",
+      "contentHash": "7ccb38828135ad7c7cbedb839b1789bbf2e3ac0f2531dc00660061ecd592c0f1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 47,
+      "hasStructuralAnalysis": false
+    },
+    "install.sh": {
+      "filePath": "install.sh",
+      "contentHash": "946b76dd6b8fded182dc7b5130136096f424211ed7ae69913ef71733d8ff70a8",
+      "functions": [
+        {
+          "name": "bootstrap",
+          "params": [],
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "usage",
+          "params": [],
+          "exported": false,
+          "lineCount": 28
+        },
+        {
+          "name": "ensure_js_runtime",
+          "params": [],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "ensure_runtime_prerequisites",
+          "params": [],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "list_sources",
+          "params": [],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "cleanup",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 219,
+      "hasStructuralAnalysis": true
+    },
+    "mise.toml": {
+      "filePath": "mise.toml",
+      "contentHash": "af8c42216ee432484764e50cdac7ec4fb7802a5ce47aedeafa85999623945861",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "proposed-additions.md": {
+      "filePath": "proposed-additions.md",
+      "contentHash": "55dee3ec0ad8f509024f17f861f222e4a0b6e56f2a285c04b5eb08eab04cc2eb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 760,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/catalog-policy.mjs": {
+      "filePath": "scripts/catalog-policy.mjs",
+      "contentHash": "d2d7ed2a05f81927c5a84f17868299c53b5051f4d30169e1d08e5ebf02dc5c02",
+      "functions": [
+        {
+          "name": "under",
+          "params": [
+            "path",
+            "parent"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "sourceAllowsPath",
+          "params": [
+            "path",
+            "source"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "descriptionFromBody",
+          "params": [
+            "body"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "applyCatalogPolicy",
+          "params": [
+            "sources"
+          ],
+          "exported": true,
+          "lineCount": 45
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:path",
+          "specifiers": [
+            "basename"
+          ]
+        }
+      ],
+      "exports": [
+        "sourceAllowsPath",
+        "descriptionFromBody",
+        "applyCatalogPolicy"
+      ],
+      "totalLines": 77,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/check.mjs": {
+      "filePath": "scripts/check.mjs",
+      "contentHash": "7cad4215cae28fa6b7378317722b67ea05918e0aa0be71ffd9df25e4b6f0d386",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:crypto",
+          "specifiers": [
+            "createHash"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "readFile"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "resolve"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 58,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/install-omp.mjs": {
+      "filePath": "scripts/install-omp.mjs",
+      "contentHash": "3dd1e51650c1bc379e831cc932ef972e0916ecb26815e8e02c1f27a9d3d8a9e5",
+      "functions": [
+        {
+          "name": "value",
+          "params": [
+            "flag"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "has",
+          "params": [
+            "flag"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "fail",
+          "params": [
+            "message"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "sha256",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "normalizePath",
+          "params": [
+            "path"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "isWithin",
+          "params": [
+            "base",
+            "candidate"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "validateSource",
+          "params": [
+            "source"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "validateSkill",
+          "params": [
+            "skill"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "exists",
+          "params": [
+            "path"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "cloneLocked",
+          "params": [
+            "source"
+          ],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "validateStagedSkill",
+          "params": [
+            "skill"
+          ],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "materializeAdaptedSkill",
+          "params": [
+            "skill",
+            "content"
+          ],
+          "exported": false,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:crypto",
+          "specifiers": [
+            "createHash"
+          ]
+        },
+        {
+          "source": "node:child_process",
+          "specifiers": [
+            "execFile"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "cp",
+            "lstat",
+            "mkdir",
+            "readFile",
+            "readlink",
+            "rename",
+            "rm",
+            "symlink",
+            "writeFile"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "homedir"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "basename",
+            "dirname",
+            "join",
+            "relative",
+            "resolve",
+            "sep"
+          ]
+        },
+        {
+          "source": "node:util",
+          "specifiers": [
+            "promisify"
+          ]
+        },
+        {
+          "source": "./install-utils.mjs",
+          "specifiers": [
+            "computeReleaseId",
+            "rewriteSkillName",
+            "selectSkills"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 224,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/install-runtimes.mjs": {
+      "filePath": "scripts/install-runtimes.mjs",
+      "contentHash": "836437f211196f33991e52b6f422ccd374952c7cb6d2a2d3d3c7a633a4b81e7a",
+      "functions": [
+        {
+          "name": "usage",
+          "params": [],
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "fail",
+          "params": [
+            "message"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "parseArgs",
+          "params": [],
+          "exported": false,
+          "lineCount": 27
+        },
+        {
+          "name": "applyRuntimeLock",
+          "params": [
+            "lockPath"
+          ],
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "exists",
+          "params": [
+            "path"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "readJson",
+          "params": [
+            "path"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "atomicJson",
+          "params": [
+            "path",
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "isWithin",
+          "params": [
+            "base",
+            "candidate"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "command",
+          "params": [
+            "command",
+            "commandArgs"
+          ],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "requireCommand",
+          "params": [
+            "name"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "cloneLocked",
+          "params": [
+            "runtime",
+            "destination"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "prepareRelease",
+          "params": [
+            "runtime",
+            "builder"
+          ],
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "preflightLinks",
+          "params": [
+            "receipt",
+            "links"
+          ],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "activateLinks",
+          "params": [
+            "runtime",
+            "links"
+          ],
+          "exported": false,
+          "lineCount": 34
+        },
+        {
+          "name": "installGraphify",
+          "params": [
+            "runtime"
+          ],
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "installGstack",
+          "params": [
+            "runtime"
+          ],
+          "exported": false,
+          "lineCount": 41
+        },
+        {
+          "name": "installGbrain",
+          "params": [
+            "runtime"
+          ],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "installNpmGitRuntime",
+          "params": [
+            "runtime",
+            "executable"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "installLark",
+          "params": [
+            "runtime"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "installOmh",
+          "params": [
+            "runtime"
+          ],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "installAgentBrowser",
+          "params": [
+            "runtime"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "installFiberyReceipt",
+          "params": [
+            "runtime"
+          ],
+          "exported": false,
+          "lineCount": 27
+        },
+        {
+          "name": "installDreaming",
+          "params": [
+            "runtime"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "listStatus",
+          "params": [],
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 40
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:child_process",
+          "specifiers": [
+            "execFile"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "cp",
+            "lstat",
+            "mkdir",
+            "readFile",
+            "readdir",
+            "readlink",
+            "rename",
+            "rm",
+            "symlink",
+            "writeFile"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "homedir"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "dirname",
+            "join",
+            "relative",
+            "resolve",
+            "sep"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        },
+        {
+          "source": "node:util",
+          "specifiers": [
+            "promisify"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 542,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/install-utils.mjs": {
+      "filePath": "scripts/install-utils.mjs",
+      "contentHash": "bbc2122bcaa747eaad345c2cda471a1edb6dbf2cb797fd03e78319d5081227bb",
+      "functions": [
+        {
+          "name": "computeReleaseId",
+          "params": [
+            "sources",
+            "skills"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "rewriteSkillName",
+          "params": [
+            "content",
+            "upstreamName",
+            "runtimeName"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "selectSkills",
+          "params": [
+            "lock"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:crypto",
+          "specifiers": [
+            "createHash"
+          ]
+        }
+      ],
+      "exports": [
+        "computeReleaseId",
+        "rewriteSkillName",
+        "selectSkills"
+      ],
+      "totalLines": 44,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/manifest-rows.mjs": {
+      "filePath": "scripts/manifest-rows.mjs",
+      "contentHash": "7bc361438d60a052c0c22d1792615dc89d72d083a70a9db7dcfe37b3ba2906cb",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "readFile"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/sync-upstreams.mjs": {
+      "filePath": "scripts/sync-upstreams.mjs",
+      "contentHash": "dfc288a84ca6660b3e566a6b6837fbd4416e5b3323943dd4e75a707b0fd78a06",
+      "functions": [
+        {
+          "name": "sha256",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "normalizePath",
+          "params": [
+            "path"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "cleanScalar",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "parseFrontmatter",
+          "params": [
+            "content",
+            "fallbackName"
+          ],
+          "exported": false,
+          "lineCount": 23
+        },
+        {
+          "name": "walk",
+          "params": [
+            "dir"
+          ],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "detectLicense",
+          "params": [
+            "repoDir"
+          ],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "inspectSource",
+          "params": [
+            "source",
+            "index"
+          ],
+          "exported": false,
+          "lineCount": 98
+        },
+        {
+          "name": "mapLimit",
+          "params": [
+            "items",
+            "limit",
+            "worker"
+          ],
+          "exported": false,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:crypto",
+          "specifiers": [
+            "createHash"
+          ]
+        },
+        {
+          "source": "node:child_process",
+          "specifiers": [
+            "execFile"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "lstat",
+            "mkdtemp",
+            "readFile",
+            "readdir",
+            "rm",
+            "writeFile"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "basename",
+            "dirname",
+            "join",
+            "relative",
+            "resolve",
+            "sep"
+          ]
+        },
+        {
+          "source": "node:util",
+          "specifiers": [
+            "promisify"
+          ]
+        },
+        {
+          "source": "./catalog-policy.mjs",
+          "specifiers": [
+            "applyCatalogPolicy",
+            "descriptionFromBody",
+            "sourceAllowsPath"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 282,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/test-catalog.mjs": {
+      "filePath": "scripts/test-catalog.mjs",
+      "contentHash": "b6b57ce6884946f3a134428455ac4045ef33090b3783ac3048de38a79a55dec3",
+      "functions": [
+        {
+          "name": "run",
+          "params": [
+            "file",
+            "args"
+          ],
+          "exported": false,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:child_process",
+          "specifiers": [
+            "execFile"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "mkdtemp",
+            "readFile",
+            "rm",
+            "writeFile"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "dirname",
+            "join",
+            "resolve"
+          ]
+        },
+        {
+          "source": "node:util",
+          "specifiers": [
+            "promisify"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 103,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/test-policy.mjs": {
+      "filePath": "scripts/test-policy.mjs",
+      "contentHash": "92ddca235d5299932d2be13c52cd1c00b661dd797b06dc37c1c65437096623e5",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "./catalog-policy.mjs",
+          "specifiers": [
+            "applyCatalogPolicy",
+            "descriptionFromBody",
+            "sourceAllowsPath"
+          ]
+        },
+        {
+          "source": "./install-utils.mjs",
+          "specifiers": [
+            "computeReleaseId",
+            "rewriteSkillName",
+            "selectSkills"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 114,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/verify-omp.mjs": {
+      "filePath": "scripts/verify-omp.mjs",
+      "contentHash": "b6712d2bf94d1d5d686e32a8bcf3c6f765241eb4bf89c19da796c69d65627142",
+      "functions": [
+        {
+          "name": "isWithin",
+          "params": [
+            "base",
+            "candidate"
+          ],
+          "exported": false,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:child_process",
+          "specifiers": [
+            "execFile"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "lstat",
+            "readFile",
+            "readlink",
+            "writeFile",
+            "rm"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "homedir",
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "dirname",
+            "join",
+            "relative",
+            "resolve",
+            "sep"
+          ]
+        },
+        {
+          "source": "node:util",
+          "specifiers": [
+            "promisify"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 82,
+      "hasStructuralAnalysis": true
+    },
+    "skills-catalog.md": {
+      "filePath": "skills-catalog.md",
+      "contentHash": "73754c66054f8cbb2a2c547cf933a4679f51027cb66af22bd2c74fc6ddc5d916",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 71,
+      "hasStructuralAnalysis": true
+    },
+    "skills-current.md": {
+      "filePath": "skills-current.md",
+      "contentHash": "828a041634bb6cc69386906eb1e79745737e1c2389e5cdf34f7813b8a1846e3b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1454,
+      "hasStructuralAnalysis": true
+    },
+    "skills-inventory.json": {
+      "filePath": "skills-inventory.json",
+      "contentHash": "3da0d2cd2d42799354599a3fb6661d73314ab4ad57fddf29360dec1d9a4471e9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35292,
+      "hasStructuralAnalysis": true
+    },
+    "skills-inventory.md": {
+      "filePath": "skills-inventory.md",
+      "contentHash": "64ac988fcb660cbdeaf3b4bad9243e91cc73ca9b3ce8735f16e7ec2c4e8b90aa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2466,
+      "hasStructuralAnalysis": true
+    },
+    "skills.lock.json": {
+      "filePath": "skills.lock.json",
+      "contentHash": "51ef82ecc941a85e9aecfaf95529c661f2894212c9137cc5dd48500d18fa37c6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 17373,
+      "hasStructuralAnalysis": true
+    },
+    "skills.manifest.json": {
+      "filePath": "skills.manifest.json",
+      "contentHash": "155181b6394d8020e8d2094ee7ed78980840367423d1706e0b7cb436e5f4e157",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1668,
+      "hasStructuralAnalysis": true
+    },
+    "verification.md": {
+      "filePath": "verification.md",
+      "contentHash": "634acc0af9d9aa72a20f83d79c7de8bb8d21f01075d18a8c60d134ee96bf4606",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 59,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

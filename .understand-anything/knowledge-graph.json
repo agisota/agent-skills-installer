@@ -1,0 +1,830 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "agent-skills-installer",
+    "languages": [
+      "javascript",
+      "json",
+      "markdown",
+      "powershell",
+      "shell",
+      "toml",
+      "yaml"
+    ],
+    "frameworks": [
+      "GitHub Actions",
+      "mise"
+    ],
+    "description": "Curated multi-agent skill installer with live upstream synchronization, immutable lock snapshots, and a dedicated safe OMP installation adapter.",
+    "analyzedAt": "2026-07-20T19:54:12Z",
+    "gitCommitHash": "ae6aa7e4ef2deadaac5f1f80478a6e3843c1c1f5"
+  },
+  "nodes": [
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Explains the 62-source and 1,268-skill catalog, one-line OMP installation, latest and locked modes, eight runtime adapters, licensing opt-ins, and daily synchronization PRs.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "installation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:skills-catalog.md",
+      "type": "document",
+      "name": "skills-catalog.md",
+      "filePath": "skills-catalog.md",
+      "summary": "Human-readable overview of the curated source catalog and links to the generated detailed inventories.",
+      "tags": [
+        "documentation",
+        "catalog",
+        "upstreams"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:skills-inventory.md",
+      "type": "document",
+      "name": "skills-inventory.md",
+      "filePath": "skills-inventory.md",
+      "summary": "Generated report of all upstream sources and 1,272 discovered SKILL.md files, including installability decisions.",
+      "tags": [
+        "documentation",
+        "generated-inventory",
+        "skills"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:verification.md",
+      "type": "document",
+      "name": "verification.md",
+      "filePath": "verification.md",
+      "summary": "Records live source resolution, locked OMP installation evidence, debugging hypotheses, and the remaining publication gate.",
+      "tags": [
+        "documentation",
+        "verification",
+        "evidence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:install.sh",
+      "type": "file",
+      "name": "install.sh",
+      "filePath": "install.sh",
+      "summary": "Primary shell facade that bootstraps curl execution, selects latest or locked mode, preflights all runtime prerequisites before writes, and dispatches static skills and runtime adapters.",
+      "tags": [
+        "entry-point",
+        "installer",
+        "bash",
+        "preflight"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:install.ps1",
+      "type": "file",
+      "name": "install.ps1",
+      "filePath": "install.ps1",
+      "summary": "Thin PowerShell adapter that downloads or locates the repository and forwards normalized options to the Bash installer.",
+      "tags": [
+        "entry-point",
+        "installer",
+        "powershell",
+        "adapter"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:mise.toml",
+      "type": "config",
+      "name": "mise.toml",
+      "filePath": "mise.toml",
+      "summary": "Defines canonical list, sync, and check tasks for local development and verification.",
+      "tags": [
+        "configuration",
+        "task-runner",
+        "developer-experience"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:skills.manifest.json",
+      "type": "config",
+      "name": "skills.manifest.json",
+      "filePath": "skills.manifest.json",
+      "summary": "Schema-v2 source of truth for 62 curated upstreams, five profiles, licensing rules, content selection, and eight declared runtime adapter contracts.",
+      "tags": [
+        "configuration",
+        "source-of-truth",
+        "upstreams",
+        "runtime-contracts"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:skills.lock.json",
+      "type": "config",
+      "name": "skills.lock.json",
+      "filePath": "skills.lock.json",
+      "summary": "Generated reproducible snapshot containing exact upstream commits, licenses, per-skill SHA-256 hashes, and 719 installable skills.",
+      "tags": [
+        "configuration",
+        "lockfile",
+        "reproducibility"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:skills-inventory.json",
+      "type": "config",
+      "name": "skills-inventory.json",
+      "filePath": "skills-inventory.json",
+      "summary": "Machine-readable generated inventory of every discovered skill candidate and its install or rejection decision.",
+      "tags": [
+        "configuration",
+        "generated-inventory",
+        "audit"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:scripts/manifest-rows.mjs",
+      "type": "file",
+      "name": "manifest-rows.mjs",
+      "filePath": "scripts/manifest-rows.mjs",
+      "summary": "Small manifest reader that emits catalog rows for listing and generic npx-based installation paths.",
+      "tags": [
+        "manifest",
+        "catalog",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/sync-upstreams.mjs",
+      "type": "file",
+      "name": "sync-upstreams.mjs",
+      "filePath": "scripts/sync-upstreams.mjs",
+      "summary": "Clones all configured upstreams, discovers and validates SKILL.md files, resolves name collisions, and generates the lock and inventory artifacts.",
+      "tags": [
+        "synchronization",
+        "upstreams",
+        "generator",
+        "validation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:scripts/install-omp.mjs",
+      "type": "file",
+      "name": "install-omp.mjs",
+      "filePath": "scripts/install-omp.mjs",
+      "summary": "Installs lock-pinned skills into an immutable release store and atomically manages OMP-visible symlinks while preserving user-owned collisions.",
+      "tags": [
+        "installer",
+        "omp",
+        "immutable-releases",
+        "security"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:scripts/verify-omp.mjs",
+      "type": "file",
+      "name": "verify-omp.mjs",
+      "filePath": "scripts/verify-omp.mjs",
+      "summary": "Verifies managed OMP symlinks and, when SDK source is available, checks that OMP discovers each installed skill from the intended provider.",
+      "tags": [
+        "verification",
+        "omp",
+        "smoke-test"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/check.mjs",
+      "type": "file",
+      "name": "check.mjs",
+      "filePath": "scripts/check.mjs",
+      "summary": "Checks manifest, lock, and inventory invariants including manifest-lock SHA consistency, declared versus implemented runtime adapters, source licensing profiles, and canonical Graphify routing.",
+      "tags": [
+        "validation",
+        "invariants",
+        "quality-gate"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/catalog-policy.mjs",
+      "type": "file",
+      "name": "catalog-policy.mjs",
+      "filePath": "scripts/catalog-policy.mjs",
+      "summary": "Applies content-root, include, exclusion, profile, licensing, and deterministic name-collision policy to discovered upstream skills.",
+      "tags": [
+        "catalog-policy",
+        "collision-resolution",
+        "licensing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/install-utils.mjs",
+      "type": "file",
+      "name": "install-utils.mjs",
+      "filePath": "scripts/install-utils.mjs",
+      "summary": "Computes policy-bound immutable release IDs and provides safe profile/source selection, explicit unlicensed gates, and frontmatter name rewriting.",
+      "tags": [
+        "install-utility",
+        "selection",
+        "release-integrity",
+        "frontmatter"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/install-runtimes.mjs",
+      "type": "file",
+      "name": "install-runtimes.mjs",
+      "filePath": "scripts/install-runtimes.mjs",
+      "summary": "Installs exact runtime adapters and CLIs with per-runtime validation, immutable receipts, opt-in licensing gates, and atomic activation.",
+      "tags": [
+        "runtime-installer",
+        "adapters",
+        "atomic-install"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:scripts/test-policy.mjs",
+      "type": "file",
+      "name": "test-policy.mjs",
+      "filePath": "scripts/test-policy.mjs",
+      "summary": "Unit-level executable checks for catalog path policy, collision namespacing, unlicensed selection gates, and skill frontmatter rewriting.",
+      "tags": [
+        "test",
+        "catalog-policy",
+        "install-utils"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/test-catalog.mjs",
+      "type": "file",
+      "name": "test-catalog.mjs",
+      "filePath": "scripts/test-catalog.mjs",
+      "summary": "Integration-style catalog checks for manifest rendering, source selection, and deterministic winners across real name-collision groups.",
+      "tags": [
+        "test",
+        "catalog",
+        "integration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:skills-current.md",
+      "type": "document",
+      "name": "skills-current.md",
+      "filePath": "skills-current.md",
+      "summary": "Generated human-readable snapshot listing all 1,268 currently installable skills grouped by upstream source.",
+      "tags": [
+        "documentation",
+        "generated-inventory",
+        "current-state"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:proposed-additions.md",
+      "type": "document",
+      "name": "proposed-additions.md",
+      "filePath": "proposed-additions.md",
+      "summary": "Audit-backed roadmap for corrected runtime integrations and additional curated sources, profiles, and licensing treatment.",
+      "tags": [
+        "documentation",
+        "roadmap",
+        "catalog-audit"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "pipeline:.github/workflows/ci.yml",
+      "type": "pipeline",
+      "name": "ci.yml",
+      "filePath": ".github/workflows/ci.yml",
+      "summary": "Cross-platform GitHub Actions pipeline that validates policy, installation utilities, runtimes, locked OMP discovery, collision safety, and PowerShell parity.",
+      "tags": [
+        "ci-cd",
+        "cross-platform",
+        "smoke-test"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "pipeline:.github/workflows/upstream-sync.yml",
+      "type": "pipeline",
+      "name": "upstream-sync.yml",
+      "filePath": ".github/workflows/upstream-sync.yml",
+      "summary": "Scheduled daily workflow that synchronizes all upstreams, validates generated artifacts, and publishes changes through one reviewable bot pull request.",
+      "tags": [
+        "ci-cd",
+        "scheduled-sync",
+        "pull-request"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:README.md",
+      "target": "file:install.sh",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:install.ps1",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:skills.manifest.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:skills.lock.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:skills-inventory.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:skills-catalog.md",
+      "target": "config:skills.manifest.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:skills-catalog.md",
+      "target": "document:skills-inventory.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:skills-inventory.md",
+      "target": "config:skills-inventory.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:verification.md",
+      "target": "file:scripts/check.mjs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:verification.md",
+      "target": "file:scripts/install-omp.mjs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:verification.md",
+      "target": "file:scripts/verify-omp.mjs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:install.ps1",
+      "target": "file:install.sh",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:install.sh",
+      "target": "config:skills.manifest.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:install.sh",
+      "target": "config:skills.lock.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:install.sh",
+      "target": "file:scripts/manifest-rows.mjs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:install.sh",
+      "target": "file:scripts/sync-upstreams.mjs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:install.sh",
+      "target": "file:scripts/install-omp.mjs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:install.sh",
+      "target": "file:scripts/verify-omp.mjs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:install.sh",
+      "target": "file:scripts/install-runtimes.mjs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/install-omp.mjs",
+      "target": "file:scripts/install-utils.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/sync-upstreams.mjs",
+      "target": "file:scripts/catalog-policy.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test-policy.mjs",
+      "target": "file:scripts/catalog-policy.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/test-policy.mjs",
+      "target": "file:scripts/install-utils.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/manifest-rows.mjs",
+      "target": "config:skills.manifest.json",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/sync-upstreams.mjs",
+      "target": "config:skills.manifest.json",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/sync-upstreams.mjs",
+      "target": "config:skills.lock.json",
+      "type": "writes_to",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/sync-upstreams.mjs",
+      "target": "config:skills-inventory.json",
+      "type": "writes_to",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/sync-upstreams.mjs",
+      "target": "document:skills-inventory.md",
+      "type": "writes_to",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/sync-upstreams.mjs",
+      "target": "document:skills-current.md",
+      "type": "writes_to",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/sync-upstreams.mjs",
+      "target": "document:skills-catalog.md",
+      "type": "writes_to",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/install-omp.mjs",
+      "target": "config:skills.lock.json",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/check.mjs",
+      "target": "config:skills.manifest.json",
+      "type": "validates",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/check.mjs",
+      "target": "config:skills.lock.json",
+      "type": "validates",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/check.mjs",
+      "target": "config:skills-inventory.json",
+      "type": "validates",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:mise.toml",
+      "target": "file:install.sh",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:mise.toml",
+      "target": "file:scripts/check.mjs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:install.sh",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:install.ps1",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:scripts/check.mjs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:scripts/install-omp.mjs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:scripts/install-runtimes.mjs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:scripts/test-policy.mjs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:scripts/test-catalog.mjs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:scripts/verify-omp.mjs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/upstream-sync.yml",
+      "target": "file:scripts/sync-upstreams.mjs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/upstream-sync.yml",
+      "target": "file:scripts/check.mjs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/upstream-sync.yml",
+      "target": "file:scripts/test-policy.mjs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/upstream-sync.yml",
+      "target": "file:scripts/test-catalog.mjs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:proposed-additions.md",
+      "target": "document:skills-current.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:catalog-policy",
+      "name": "Catalog Policy",
+      "description": "Source selection policy, reproducible snapshots, generated inventories, and catalog audit material.",
+      "nodeIds": [
+        "config:skills.manifest.json",
+        "config:skills.lock.json",
+        "config:skills-inventory.json",
+        "document:skills-catalog.md",
+        "document:skills-inventory.md",
+        "document:skills-current.md",
+        "document:proposed-additions.md",
+        "file:scripts/catalog-policy.mjs"
+      ]
+    },
+    {
+      "id": "layer:install-utils",
+      "name": "Install Utilities",
+      "description": "User-facing entrypoints and shared helpers for manifest rendering, selection, and safe name adaptation.",
+      "nodeIds": [
+        "document:README.md",
+        "file:install.sh",
+        "file:install.ps1",
+        "file:scripts/install-utils.mjs",
+        "file:scripts/manifest-rows.mjs"
+      ]
+    },
+    {
+      "id": "layer:install-runtimes",
+      "name": "Install Runtimes",
+      "description": "Static locked skill deployment, runtime adapter installation, and OMP discovery verification.",
+      "nodeIds": [
+        "file:scripts/install-omp.mjs",
+        "file:scripts/install-runtimes.mjs",
+        "file:scripts/verify-omp.mjs"
+      ]
+    },
+    {
+      "id": "layer:upstream-workflow",
+      "name": "Upstream Workflow",
+      "description": "Live synchronization, local checks, policy tests, cross-platform CI, scheduled PR automation, and evidence.",
+      "nodeIds": [
+        "file:scripts/sync-upstreams.mjs",
+        "file:scripts/check.mjs",
+        "file:scripts/test-policy.mjs",
+        "file:scripts/test-catalog.mjs",
+        "config:mise.toml",
+        "pipeline:.github/workflows/ci.yml",
+        "pipeline:.github/workflows/upstream-sync.yml",
+        "document:verification.md"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Operator Contract",
+      "description": "Start with supported install modes and the platform-facing entrypoints.",
+      "nodeIds": [
+        "document:README.md",
+        "file:install.sh",
+        "file:install.ps1"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Curated Source Policy",
+      "description": "The manifest and catalog policy define eligible paths, profiles, licenses, and deterministic runtime names.",
+      "nodeIds": [
+        "config:skills.manifest.json",
+        "file:scripts/catalog-policy.mjs",
+        "document:skills-catalog.md"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Upstream Synchronization",
+      "description": "The sync engine resolves live upstreams and generates the lock plus three auditable catalog views.",
+      "nodeIds": [
+        "file:scripts/sync-upstreams.mjs",
+        "config:skills.lock.json",
+        "config:skills-inventory.json",
+        "document:skills-inventory.md",
+        "document:skills-current.md"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Locked Skill Installation",
+      "description": "Shared utilities enforce selection and safe name rewriting before immutable OMP skill releases are activated.",
+      "nodeIds": [
+        "file:scripts/install-utils.mjs",
+        "file:scripts/install-omp.mjs",
+        "file:scripts/verify-omp.mjs"
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Runtime Adapters",
+      "description": "The runtime installer handles exact external tools separately from static SKILL.md deployment and preserves explicit license opt-ins.",
+      "nodeIds": [
+        "file:scripts/install-runtimes.mjs"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Catalog Compatibility",
+      "description": "The manifest row adapter supports listing and generic agent installation paths outside the locked OMP lane.",
+      "nodeIds": [
+        "file:scripts/manifest-rows.mjs"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Policy Verification",
+      "description": "Local tasks, invariants, and executable policy tests protect catalog and installer semantics.",
+      "nodeIds": [
+        "config:mise.toml",
+        "file:scripts/check.mjs",
+        "file:scripts/test-policy.mjs",
+        "file:scripts/test-catalog.mjs"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Cross-platform CI",
+      "description": "CI exercises static skills, runtime adapters, OMP discovery, collision safety, and PowerShell parity.",
+      "nodeIds": [
+        "pipeline:.github/workflows/ci.yml",
+        "document:verification.md"
+      ]
+    },
+    {
+      "order": 9,
+      "title": "Daily Upstream PR",
+      "description": "The scheduled workflow regenerates catalogs and publishes changes only through a validated reviewable pull request.",
+      "nodeIds": [
+        "pipeline:.github/workflows/upstream-sync.yml",
+        "document:proposed-additions.md"
+      ]
+    }
+  ]
+}

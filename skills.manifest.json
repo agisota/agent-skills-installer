@@ -1,0 +1,1667 @@
+{
+  "schemaVersion": 2,
+  "profiles": {
+    "core": "Approved primary skill catalog",
+    "runtime": "Skills coupled to an optional runtime adapter",
+    "productivity": "Approved productivity and visualization packs",
+    "optional": "Approved optional extended packs",
+    "unlicensed": "Explicit opt-in; fetched directly from upstream without redistribution"
+  },
+  "sources": [
+    {
+      "id": "superpowers",
+      "kind": "plugin",
+      "upstream": "https://github.com/obra/superpowers",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "description": "Brainstorming, TDD, debugging, planning, review and worktrees",
+      "profile": "core",
+      "licensePolicy": "source-license"
+    },
+    {
+      "id": "understand-anything",
+      "kind": "plugin",
+      "upstream": "https://github.com/Egonex-AI/Understand-Anything",
+      "branch": "main",
+      "contentRoots": [
+        "understand-anything-plugin/skills"
+      ],
+      "description": "Repository knowledge graph and architecture dashboard",
+      "profile": "core",
+      "licensePolicy": "source-license"
+    },
+    {
+      "id": "oh-my-claudecode",
+      "kind": "npm",
+      "upstream": "https://github.com/Yeachan-Heo/oh-my-claudecode",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "runtimePackage": "oh-my-claude-sisyphus@latest",
+      "description": "OMC orchestration runtime and skill set",
+      "profile": "core",
+      "licensePolicy": "source-license"
+    },
+    {
+      "id": "oh-my-codex",
+      "kind": "npm",
+      "upstream": "https://github.com/Yeachan-Heo/oh-my-codex",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "runtimePackage": "oh-my-codex@latest",
+      "description": "OMX orchestration runtime and top-level skill set",
+      "profile": "core",
+      "licensePolicy": "source-license"
+    },
+    {
+      "id": "open-dynamic-workflows",
+      "kind": "odw",
+      "upstream": "https://github.com/xz1220/open-dynamic-workflows",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "description": "Dynamic workflow engine and skills",
+      "profile": "core",
+      "licensePolicy": "source-license"
+    },
+    {
+      "id": "thinking-partner",
+      "kind": "skill",
+      "upstream": "https://github.com/mattnowdev/thinking-partner",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "description": "Mental models and decision stress testing",
+      "profile": "core",
+      "licensePolicy": "source-license"
+    },
+    {
+      "id": "ultragoal",
+      "kind": "runtime",
+      "upstream": "https://github.com/morphaxl/ultragoal",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "description": "Goal-loop runtime and skills",
+      "profile": "core",
+      "licensePolicy": "source-license"
+    },
+    {
+      "id": "last30days-skill",
+      "kind": "skill",
+      "upstream": "https://github.com/mvanhorn/last30days-skill",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "description": "Recent web and social research",
+      "profile": "core",
+      "licensePolicy": "source-license"
+    },
+    {
+      "id": "reverse-skill",
+      "kind": "skill",
+      "upstream": "https://github.com/zhaoxuya520/reverse-skill",
+      "branch": "main",
+      "contentRoots": [
+        "skills",
+        "CTF-Sandbox-Orchestrator"
+      ],
+      "description": "Authorized reverse engineering and security research router",
+      "profile": "core",
+      "licensePolicy": "source-license"
+    },
+    {
+      "id": "mattpocock-skills",
+      "kind": "skill",
+      "upstream": "https://github.com/mattpocock/skills",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "excludePaths": [
+        "skills/deprecated",
+        "skills/in-progress",
+        "skills/misc",
+        "skills/personal"
+      ],
+      "description": "TypeScript, architecture, TDD and documentation skills",
+      "profile": "core",
+      "licensePolicy": "source-license"
+    },
+    {
+      "id": "taste-skill",
+      "kind": "skill",
+      "upstream": "https://github.com/Leonxlnx/taste-skill",
+      "branch": "main",
+      "contentRoots": [
+        "skills",
+        ".claude/skills",
+        ".agents/skills"
+      ],
+      "description": "Frontend anti-slop and design taste skills",
+      "profile": "core",
+      "licensePolicy": "source-license"
+    },
+    {
+      "id": "shadcn-improve",
+      "kind": "skill",
+      "upstream": "https://github.com/shadcn/improve",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "description": "Codebase audit and implementation planning",
+      "profile": "core",
+      "licensePolicy": "source-license"
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "kind": "runtime",
+      "upstream": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "branch": "main",
+      "contentRoots": [
+        "skills",
+        ".claude/skills",
+        ".agents/skills"
+      ],
+      "excludePaths": [
+        "cli"
+      ],
+      "description": "Professional UI and UX design intelligence",
+      "profile": "core",
+      "licensePolicy": "source-license"
+    },
+    {
+      "id": "graphify",
+      "kind": "runtime",
+      "upstream": "https://github.com/Graphify-Labs/graphify",
+      "branch": "v8",
+      "contentRoots": [],
+      "runtimeCommand": "uv tool install --force --no-progress 'graphifyy @ git+https://github.com/Graphify-Labs/graphify@<locked-sha>' && graphify install --platform agents",
+      "description": "Queryable knowledge graph generator; native Pi adapter",
+      "profile": "runtime",
+      "licensePolicy": "source-license",
+      "runtimeAdapter": "graphify"
+    },
+    {
+      "id": "gstack",
+      "kind": "git",
+      "upstream": "https://github.com/garrytan/gstack",
+      "branch": "main",
+      "contentRoots": [],
+      "excludePaths": [
+        "test",
+        "tests",
+        "fixtures"
+      ],
+      "description": "Full product engineering role stack",
+      "profile": "runtime",
+      "licensePolicy": "source-license",
+      "runtimeAdapter": "gstack"
+    },
+    {
+      "id": "addyosmani-agent-skills",
+      "kind": "skill",
+      "upstream": "https://github.com/addyosmani/agent-skills",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "description": "Production engineering skills",
+      "profile": "core",
+      "licensePolicy": "source-license"
+    },
+    {
+      "id": "ConardLi-garden-skills",
+      "kind": "skill",
+      "upstream": "https://github.com/ConardLi/garden-skills",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "description": "Web design, image, knowledge and presentation skills",
+      "profile": "core",
+      "licensePolicy": "source-license"
+    },
+    {
+      "id": "phuryn-pm-skills",
+      "kind": "skill",
+      "upstream": "https://github.com/phuryn/pm-skills",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "description": "Product management discovery-to-growth skill suite",
+      "profile": "core",
+      "licensePolicy": "source-license"
+    },
+    {
+      "id": "kepano-obsidian-skills",
+      "kind": "skill",
+      "upstream": "https://github.com/kepano/obsidian-skills",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "description": "Obsidian CLI and open-format skills",
+      "profile": "core",
+      "licensePolicy": "source-license"
+    },
+    {
+      "id": "alirezarezvani-claude-skills",
+      "kind": "skill",
+      "upstream": "https://github.com/alirezarezvani/claude-skills",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "excludePaths": [
+        ".gemini"
+      ],
+      "description": "Engineering, marketing, product, compliance and executive skills",
+      "profile": "core",
+      "licensePolicy": "source-license"
+    },
+    {
+      "id": "hermes-bundled",
+      "kind": "skill",
+      "upstream": "https://github.com/NousResearch/hermes-agent",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        "skills/productivity/airtable/SKILL.md",
+        "skills/apple/apple-notes/SKILL.md",
+        "skills/apple/apple-reminders/SKILL.md",
+        "skills/creative/architecture-diagram/SKILL.md",
+        "skills/research/arxiv/SKILL.md",
+        "skills/creative/ascii-art/SKILL.md",
+        "skills/creative/ascii-video/SKILL.md",
+        "skills/mlops/models/audiocraft/SKILL.md",
+        "skills/creative/baoyu-infographic/SKILL.md",
+        "skills/research/blogwatcher/SKILL.md",
+        "skills/autonomous-ai-agents/claude-code/SKILL.md",
+        "skills/creative/claude-design/SKILL.md",
+        "skills/github/codebase-inspection/SKILL.md",
+        "skills/autonomous-ai-agents/codex/SKILL.md",
+        "skills/creative/comfyui/SKILL.md",
+        "skills/computer-use/SKILL.md",
+        "skills/creative/design-md/SKILL.md",
+        "skills/dogfood/SKILL.md",
+        "skills/creative/excalidraw/SKILL.md",
+        "skills/apple/findmy/SKILL.md",
+        "skills/media/gif-search/SKILL.md",
+        "skills/github/github-auth/SKILL.md",
+        "skills/github/github-code-review/SKILL.md",
+        "skills/github/github-issues/SKILL.md",
+        "skills/github/github-pr-workflow/SKILL.md",
+        "skills/github/github-repo-management/SKILL.md",
+        "skills/productivity/google-workspace/SKILL.md",
+        "skills/media/heartmula/SKILL.md",
+        "skills/autonomous-ai-agents/hermes-agent/SKILL.md",
+        "skills/software-development/hermes-agent-skill-authoring/SKILL.md",
+        "skills/hermes-desktop-plugins/SKILL.md",
+        "skills/email/himalaya/SKILL.md",
+        "skills/mlops/huggingface-hub/SKILL.md",
+        "skills/creative/humanizer/SKILL.md",
+        "skills/apple/imessage/SKILL.md",
+        "skills/data-science/jupyter-live-kernel/SKILL.md",
+        "skills/mlops/inference/llama-cpp/SKILL.md",
+        "skills/research/llm-wiki/SKILL.md",
+        "skills/mlops/evaluation/lm-evaluation-harness/SKILL.md",
+        "skills/creative/manim-video/SKILL.md",
+        "skills/productivity/maps/SKILL.md",
+        "skills/productivity/nano-pdf/SKILL.md",
+        "skills/software-development/node-inspect-debugger/SKILL.md",
+        "skills/productivity/notion/SKILL.md",
+        "skills/note-taking/obsidian/SKILL.md",
+        "skills/productivity/ocr-and-documents/SKILL.md",
+        "skills/autonomous-ai-agents/opencode/SKILL.md",
+        "skills/smart-home/openhue/SKILL.md",
+        "skills/creative/p5js/SKILL.md",
+        "skills/productivity/petdex/SKILL.md",
+        "skills/software-development/plan/SKILL.md",
+        "skills/research/polymarket/SKILL.md",
+        "skills/creative/popular-web-designs/SKILL.md",
+        "skills/productivity/powerpoint/SKILL.md",
+        "skills/creative/pretext/SKILL.md",
+        "skills/software-development/python-debugpy/SKILL.md",
+        "skills/software-development/requesting-code-review/SKILL.md",
+        "skills/research/research-paper-writing/SKILL.md",
+        "skills/mlops/models/segment-anything/SKILL.md",
+        "skills/software-development/simplify-code/SKILL.md",
+        "skills/creative/sketch/SKILL.md",
+        "skills/media/songsee/SKILL.md",
+        "skills/creative/songwriting-and-ai-music/SKILL.md",
+        "skills/software-development/spike/SKILL.md",
+        "skills/software-development/systematic-debugging/SKILL.md",
+        "skills/productivity/teams-meeting-pipeline/SKILL.md",
+        "skills/software-development/test-driven-development/SKILL.md",
+        "skills/creative/touchdesigner-mcp/SKILL.md",
+        "skills/mlops/inference/vllm/SKILL.md",
+        "skills/mlops/evaluation/weights-and-biases/SKILL.md",
+        "skills/social-media/xurl/SKILL.md",
+        "skills/media/youtube-content/SKILL.md",
+        "skills/yuanbao/SKILL.md"
+      ],
+      "profile": "core",
+      "licenseDeclared": "MIT",
+      "licensePolicy": "source-license",
+      "namePrefix": "hermes",
+      "verifiedCommit": "3ef6bbd201263d354fd83ec55b3c306ded2eb72a",
+      "description": "Approved hermes-bundled skill source"
+    },
+    {
+      "id": "hermes-optional",
+      "kind": "skill",
+      "upstream": "https://github.com/NousResearch/hermes-agent",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        "optional-skills/security/1password/SKILL.md",
+        "optional-skills/finance/3-statement-model/SKILL.md",
+        "optional-skills/mlops/accelerate/SKILL.md",
+        "optional-skills/dogfood/adversarial-ux-test/SKILL.md",
+        "optional-skills/email/agentmail/SKILL.md",
+        "optional-skills/autonomous-ai-agents/antigravity-cli/SKILL.md",
+        "optional-skills/mlops/training/axolotl/SKILL.md",
+        "optional-skills/creative/baoyu-article-illustrator/SKILL.md",
+        "optional-skills/creative/baoyu-comic/SKILL.md",
+        "optional-skills/research/bioinformatics/SKILL.md",
+        "optional-skills/autonomous-ai-agents/blackbox/SKILL.md",
+        "optional-skills/creative/blender-mcp/SKILL.md",
+        "optional-skills/productivity/canvas/SKILL.md",
+        "optional-skills/mlops/chroma/SKILL.md",
+        "optional-skills/devops/cli/SKILL.md",
+        "optional-skills/mlops/clip/SKILL.md",
+        "optional-skills/web-development/cloudflare-temporary-deploy/SKILL.md",
+        "optional-skills/software-development/code-wiki/SKILL.md",
+        "optional-skills/finance/comps-analysis/SKILL.md",
+        "optional-skills/creative/concept-diagrams/SKILL.md",
+        "optional-skills/creative/creative-ideation/SKILL.md",
+        "optional-skills/research/darwinian-evolver/SKILL.md",
+        "optional-skills/finance/dcf-model/SKILL.md",
+        "optional-skills/devops/docker-management/SKILL.md",
+        "optional-skills/research/domain-intel/SKILL.md",
+        "optional-skills/research/drug-discovery/SKILL.md",
+        "optional-skills/mlops/research/dspy/SKILL.md",
+        "optional-skills/research/duckduckgo-search/SKILL.md",
+        "optional-skills/blockchain/evm/SKILL.md",
+        "optional-skills/finance/excel-author/SKILL.md",
+        "optional-skills/mlops/faiss/SKILL.md",
+        "optional-skills/mcp/fastmcp/SKILL.md",
+        "optional-skills/health/fitness-nutrition/SKILL.md",
+        "optional-skills/mlops/flash-attention/SKILL.md",
+        "optional-skills/research/gitnexus-explorer/SKILL.md",
+        "optional-skills/security/godmode/SKILL.md",
+        "optional-skills/autonomous-ai-agents/grok/SKILL.md",
+        "optional-skills/mlops/guidance/SKILL.md",
+        "optional-skills/productivity/here-now/SKILL.md",
+        "optional-skills/devops/hermes-s6-container-supervision/SKILL.md",
+        "optional-skills/autonomous-ai-agents/honcho/SKILL.md",
+        "optional-skills/mlops/huggingface-tokenizers/SKILL.md",
+        "optional-skills/creative/hyperframes/SKILL.md",
+        "optional-skills/blockchain/hyperliquid/SKILL.md",
+        "optional-skills/mlops/instructor/SKILL.md",
+        "optional-skills/creative/kanban-video-orchestrator/SKILL.md",
+        "optional-skills/mlops/lambda-labs/SKILL.md",
+        "optional-skills/finance/lbo-model/SKILL.md",
+        "optional-skills/mlops/llava/SKILL.md",
+        "optional-skills/mcp/mcp-oauth-remote-gateway/SKILL.md",
+        "optional-skills/mcp/mcporter/SKILL.md",
+        "optional-skills/creative/meme-generation/SKILL.md",
+        "optional-skills/productivity/memento-flashcards/SKILL.md",
+        "optional-skills/finance/merger-model/SKILL.md",
+        "optional-skills/gaming/minecraft-modpack-server/SKILL.md",
+        "optional-skills/mlops/modal/SKILL.md",
+        "optional-skills/payments/mpp-agent/SKILL.md",
+        "optional-skills/mlops/nemo-curator/SKILL.md",
+        "optional-skills/health/neuroskill-bci/SKILL.md",
+        "optional-skills/mlops/obliteratus/SKILL.md",
+        "optional-skills/communication/one-three-one-rule/SKILL.md",
+        "optional-skills/migration/openclaw-migration/SKILL.md",
+        "optional-skills/autonomous-ai-agents/openhands/SKILL.md",
+        "optional-skills/research/osint-investigation/SKILL.md",
+        "optional-skills/security/oss-forensics/SKILL.md",
+        "optional-skills/mlops/inference/outlines/SKILL.md",
+        "optional-skills/web-development/page-agent/SKILL.md",
+        "optional-skills/research/parallel-cli/SKILL.md",
+        "optional-skills/mlops/peft/SKILL.md",
+        "optional-skills/mlops/pinecone/SKILL.md",
+        "optional-skills/devops/pinggy-tunnel/SKILL.md",
+        "optional-skills/creative/pixel-art/SKILL.md",
+        "optional-skills/gaming/pokemon-player/SKILL.md",
+        "optional-skills/finance/pptx-author/SKILL.md",
+        "optional-skills/mlops/pytorch-fsdp/SKILL.md",
+        "optional-skills/mlops/pytorch-lightning/SKILL.md",
+        "optional-skills/mlops/qdrant/SKILL.md",
+        "optional-skills/research/qmd/SKILL.md",
+        "optional-skills/software-development/rest-graphql-debug/SKILL.md",
+        "optional-skills/mlops/saelens/SKILL.md",
+        "optional-skills/research/scrapling/SKILL.md",
+        "optional-skills/research/searxng-search/SKILL.md",
+        "optional-skills/security/sherlock/SKILL.md",
+        "optional-skills/productivity/shop/SKILL.md",
+        "optional-skills/productivity/shopify/SKILL.md",
+        "optional-skills/mlops/simpo/SKILL.md",
+        "optional-skills/productivity/siyuan/SKILL.md",
+        "optional-skills/mlops/slime/SKILL.md",
+        "optional-skills/blockchain/solana/SKILL.md",
+        "optional-skills/mlops/stable-diffusion/SKILL.md",
+        "optional-skills/finance/stocks/SKILL.md",
+        "optional-skills/payments/stripe-link-cli/SKILL.md",
+        "optional-skills/payments/stripe-projects/SKILL.md",
+        "optional-skills/software-development/subagent-driven-development/SKILL.md",
+        "optional-skills/productivity/telephony/SKILL.md",
+        "optional-skills/mlops/tensorrt-llm/SKILL.md",
+        "optional-skills/mlops/torchtitan/SKILL.md",
+        "optional-skills/mlops/training/trl-fine-tuning/SKILL.md",
+        "optional-skills/security/unbroker/SKILL.md",
+        "optional-skills/creative/unreal-mcp/SKILL.md",
+        "optional-skills/mlops/training/unsloth/SKILL.md",
+        "optional-skills/devops/watchers/SKILL.md",
+        "optional-skills/security/web-pentest/SKILL.md",
+        "optional-skills/mlops/whisper/SKILL.md"
+      ],
+      "profile": "optional",
+      "licenseDeclared": "MIT",
+      "licensePolicy": "source-license",
+      "namePrefix": "hermes-opt",
+      "verifiedCommit": "3ef6bbd201263d354fd83ec55b3c306ded2eb72a",
+      "description": "Approved hermes-optional skill source"
+    },
+    {
+      "id": "oh-my-pi-internal",
+      "kind": "skill",
+      "upstream": "https://github.com/can1357/oh-my-pi",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        ".omp/skills/semantic-compression/SKILL.md",
+        ".omp/skills/system-prompts/SKILL.md",
+        ".omp/skills/tool-prompt-optimization/SKILL.md"
+      ],
+      "profile": "core",
+      "licenseDeclared": "MIT",
+      "licensePolicy": "source-license",
+      "namePrefix": "omp",
+      "verifiedCommit": "39c95e5e29b1c8b082059f57421ce445c3dffdd4",
+      "description": "Approved oh-my-pi-internal skill source"
+    },
+    {
+      "id": "witt-oh-my-hermes",
+      "kind": "skill",
+      "upstream": "https://github.com/witt3rd/oh-my-hermes",
+      "branch": "master",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        "plugins/omh/skills/omh-autopilot/SKILL.md",
+        "plugins/omh/skills/omh-deep-interview/SKILL.md",
+        "plugins/omh/skills/omh-deep-research/SKILL.md",
+        "plugins/omh/skills/omh-ralph/SKILL.md",
+        "plugins/omh/skills/omh-ralph-driver/SKILL.md",
+        "plugins/omh/skills/omh-ralph-task/SKILL.md",
+        "plugins/omh/skills/omh-ralplan/SKILL.md",
+        "plugins/omh/skills/omh-ralplan-driver/SKILL.md",
+        "plugins/omh/skills/omh-triage/SKILL.md",
+        "plugins/omh/skills/omh-triage-driver/SKILL.md"
+      ],
+      "profile": "core",
+      "licenseDeclared": "MIT",
+      "licensePolicy": "source-license",
+      "namePrefix": "witt-omh",
+      "verifiedCommit": "2636f581051738b038599daf091a9f2b6804d42d",
+      "description": "Approved witt-oh-my-hermes skill source"
+    },
+    {
+      "id": "rlaope-oh-my-hermes",
+      "kind": "skill",
+      "upstream": "https://github.com/rlaope/oh-my-hermes",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        "skills/accessibility-audit/SKILL.md",
+        "skills/achievements/SKILL.md",
+        "skills/agent-board/SKILL.md",
+        "skills/agent-debug/SKILL.md",
+        "skills/agent-evaluation/SKILL.md",
+        "skills/agent-ops-review/SKILL.md",
+        "skills/ai-slop-cleaner/SKILL.md",
+        "skills/ask/SKILL.md",
+        "skills/automation-blueprint/SKILL.md",
+        "skills/autoresearch-goal/SKILL.md",
+        "skills/best-practice-research/SKILL.md",
+        "skills/browser-operator/SKILL.md",
+        "skills/build-failure-triage/SKILL.md",
+        "skills/cancel/SKILL.md",
+        "skills/code-review/SKILL.md",
+        "skills/codebase-onboarding/SKILL.md",
+        "skills/codegraph-refresh/SKILL.md",
+        "skills/command-operator/SKILL.md",
+        "skills/connector-operator/SKILL.md",
+        "skills/content-operator/SKILL.md",
+        "skills/context-budget-review/SKILL.md",
+        "skills/cto-loop/SKILL.md",
+        "skills/data-analysis/SKILL.md",
+        "skills/deep-interview/SKILL.md",
+        "skills/deliverable-package/SKILL.md",
+        "skills/deploy-and-monitor/SKILL.md",
+        "skills/design-orchestration/SKILL.md",
+        "skills/design-quality-gate/SKILL.md",
+        "skills/doctor/SKILL.md",
+        "skills/executor-runtime-readiness/SKILL.md",
+        "skills/external-connector-readiness/SKILL.md",
+        "skills/failure-signal-audit/SKILL.md",
+        "skills/feedback-triage/SKILL.md",
+        "skills/frontend/SKILL.md",
+        "skills/gateway-intent-card/SKILL.md",
+        "skills/github-event-ops/SKILL.md",
+        "skills/harness-session-inventory/SKILL.md",
+        "skills/idea-to-deploy/SKILL.md",
+        "skills/img-summary/SKILL.md",
+        "skills/instinct-ledger/SKILL.md",
+        "skills/live-info-operator/SKILL.md",
+        "skills/loop/SKILL.md",
+        "skills/materials-package/SKILL.md",
+        "skills/media-input-operator/SKILL.md",
+        "skills/meeting-brief/SKILL.md",
+        "skills/memory-curation-review/SKILL.md",
+        "skills/oh-my-hermes/SKILL.md",
+        "skills/operating-rhythm/SKILL.md",
+        "skills/ops-observability-card/SKILL.md",
+        "skills/ops-review/SKILL.md",
+        "skills/paper-learning/SKILL.md",
+        "skills/performance-goal/SKILL.md",
+        "skills/physical-device-readiness/SKILL.md",
+        "skills/plan/SKILL.md",
+        "skills/production-audit/SKILL.md",
+        "skills/prompt-import-readiness/SKILL.md",
+        "skills/ralph/SKILL.md",
+        "skills/ralplan/SKILL.md",
+        "skills/reliability-review/SKILL.md",
+        "skills/report-package/SKILL.md",
+        "skills/research-brief/SKILL.md",
+        "skills/research-department/SKILL.md",
+        "skills/rules-distill/SKILL.md",
+        "skills/security-safety-review/SKILL.md",
+        "skills/skill/SKILL.md",
+        "skills/skill-health/SKILL.md",
+        "skills/skill-scout/SKILL.md",
+        "skills/source-finder/SKILL.md",
+        "skills/strategy-brief/SKILL.md",
+        "skills/team/SKILL.md",
+        "skills/toolbelt-readiness/SKILL.md",
+        "skills/ultragoal/SKILL.md",
+        "skills/ultraprocess/SKILL.md",
+        "skills/ultraqa/SKILL.md",
+        "skills/ultrawork/SKILL.md",
+        "skills/verification-gate/SKILL.md",
+        "skills/visual-qa/SKILL.md",
+        "skills/voice-operator/SKILL.md",
+        "skills/web-research/SKILL.md",
+        "skills/wiki/SKILL.md",
+        "skills/workflow-learning/SKILL.md",
+        "skills/workspace-audit/SKILL.md",
+        "skills/workspace-file-operator/SKILL.md"
+      ],
+      "profile": "runtime",
+      "runtimeAdapter": "oh-my-hermes",
+      "licenseDeclared": "MIT",
+      "licensePolicy": "source-license",
+      "namePrefix": "rlaope-omh",
+      "verifiedCommit": "bc8f8f7ecf627505cbe3b6e683171813c602fcb5",
+      "description": "Approved rlaope-oh-my-hermes skill source"
+    },
+    {
+      "id": "gbrain",
+      "kind": "skill",
+      "upstream": "https://github.com/garrytan/gbrain",
+      "branch": "master",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        "skills/academic-verify/SKILL.md",
+        "skills/archive-crawler/SKILL.md",
+        "skills/article-enrichment/SKILL.md",
+        "skills/ask-user/SKILL.md",
+        "skills/book-mirror/SKILL.md",
+        "skills/brain-ops/SKILL.md",
+        "skills/brain-pdf/SKILL.md",
+        "skills/brain-taxonomist/SKILL.md",
+        "skills/briefing/SKILL.md",
+        "skills/capture/SKILL.md",
+        "skills/citation-fixer/SKILL.md",
+        "skills/cold-start/SKILL.md",
+        "skills/concept-synthesis/SKILL.md",
+        "skills/cron-scheduler/SKILL.md",
+        "skills/cross-modal-review/SKILL.md",
+        "skills/daily-task-manager/SKILL.md",
+        "skills/daily-task-prep/SKILL.md",
+        "skills/data-research/SKILL.md",
+        "skills/eiirp/SKILL.md",
+        "skills/enrich/SKILL.md",
+        "skills/frontmatter-guard/SKILL.md",
+        "skills/functional-area-resolver/SKILL.md",
+        "skills/gbrain-advisor/SKILL.md",
+        "skills/gbrain-upgrade/SKILL.md",
+        "skills/idea-ingest/SKILL.md",
+        "skills/idea-lineage/SKILL.md",
+        "skills/ingest/SKILL.md",
+        "skills/maintain/SKILL.md",
+        "skills/media-ingest/SKILL.md",
+        "skills/meeting-ingestion/SKILL.md",
+        "skills/migrate/SKILL.md",
+        "skills/minion-orchestrator/SKILL.md",
+        "skills/perplexity-research/SKILL.md",
+        "skills/publish/SKILL.md",
+        "skills/query/SKILL.md",
+        "skills/repo-architecture/SKILL.md",
+        "skills/reports/SKILL.md",
+        "skills/schema-author/SKILL.md",
+        "skills/schema-unify/SKILL.md",
+        "skills/setup/SKILL.md",
+        "skills/signal-detector/SKILL.md",
+        "skills/skill-creator/SKILL.md",
+        "skills/skill-optimizer/SKILL.md",
+        "skills/skillify/SKILL.md",
+        "skills/skillpack-check/SKILL.md",
+        "skills/skillpack-harvest/SKILL.md",
+        "skills/smoke-test/SKILL.md",
+        "skills/soul-audit/SKILL.md",
+        "skills/strategic-reading/SKILL.md",
+        "skills/testing/SKILL.md",
+        "skills/voice-note-ingest/SKILL.md",
+        "skills/webhook-transforms/SKILL.md"
+      ],
+      "skillManifest": "skills/manifest.json",
+      "profile": "runtime",
+      "runtimeAdapter": "gbrain",
+      "licenseDeclared": "MIT",
+      "licensePolicy": "source-license",
+      "namePrefix": "gbrain",
+      "verifiedCommit": "184b6cb8a10bde6e9e916c0857966996635a8ab3",
+      "description": "Approved gbrain skill source"
+    },
+    {
+      "id": "lark-cli",
+      "kind": "skill",
+      "upstream": "https://github.com/larksuite/cli",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        "skills/lark-approval/SKILL.md",
+        "skills/lark-apps/SKILL.md",
+        "skills/lark-attendance/SKILL.md",
+        "skills/lark-base/SKILL.md",
+        "skills/lark-calendar/SKILL.md",
+        "skills/lark-contact/SKILL.md",
+        "skills/lark-doc/SKILL.md",
+        "skills/lark-drive/SKILL.md",
+        "skills/lark-event/SKILL.md",
+        "skills/lark-im/SKILL.md",
+        "skills/lark-mail/SKILL.md",
+        "skills/lark-markdown/SKILL.md",
+        "skills/lark-minutes/SKILL.md",
+        "skills/lark-note/SKILL.md",
+        "skills/lark-okr/SKILL.md",
+        "skills/lark-openapi-explorer/SKILL.md",
+        "skills/lark-shared/SKILL.md",
+        "skills/lark-sheets/SKILL.md",
+        "skills/lark-skill-maker/SKILL.md",
+        "skills/lark-slides/SKILL.md",
+        "skills/lark-task/SKILL.md",
+        "skills/lark-vc/SKILL.md",
+        "skills/lark-vc-agent/SKILL.md",
+        "skills/lark-whiteboard/SKILL.md",
+        "skills/lark-wiki/SKILL.md",
+        "skills/lark-workflow-meeting-summary/SKILL.md",
+        "skills/lark-workflow-standup-report/SKILL.md"
+      ],
+      "profile": "core",
+      "runtimeAdapter": "lark-cli",
+      "licenseDeclared": "MIT",
+      "licensePolicy": "source-license",
+      "namePrefix": "larksuite",
+      "verifiedCommit": "ad4a6d68c79b8ee84e2087b3c7dffbb28407d2b1",
+      "description": "Approved lark-cli skill source"
+    },
+    {
+      "id": "obsidian-plugin-development",
+      "kind": "skill",
+      "upstream": "https://github.com/gapmiss/obsidian-plugin-skill",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        ".agents/skills/obsidian/SKILL.md"
+      ],
+      "profile": "core",
+      "licenseDeclared": "MIT",
+      "licensePolicy": "source-license",
+      "namePrefix": "gapmiss",
+      "verifiedCommit": "1a18a09409203af9ebc3515dee244c8e13c90563",
+      "description": "Approved obsidian-plugin-development skill source"
+    },
+    {
+      "id": "obsidian-wiki",
+      "kind": "skill",
+      "upstream": "https://github.com/Ar9av/obsidian-wiki",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        ".skills/claude-history-ingest/SKILL.md",
+        ".skills/codex-history-ingest/SKILL.md",
+        ".skills/copilot-history-ingest/SKILL.md",
+        ".skills/cross-linker/SKILL.md",
+        ".skills/daily-update/SKILL.md",
+        ".skills/graph-colorize/SKILL.md",
+        ".skills/hermes-history-ingest/SKILL.md",
+        ".skills/impl-validator/SKILL.md",
+        ".skills/llm-wiki/SKILL.md",
+        ".skills/memory-bridge/SKILL.md",
+        ".skills/obsidian-layout-adjustment/SKILL.md",
+        ".skills/openclaw-history-ingest/SKILL.md",
+        ".skills/pi-history-ingest/SKILL.md",
+        ".skills/skill-creator/SKILL.md",
+        ".skills/tag-taxonomy/SKILL.md",
+        ".skills/vault-skill-factory/SKILL.md",
+        ".skills/wiki-agent/SKILL.md",
+        ".skills/wiki-capture/SKILL.md",
+        ".skills/wiki-context-pack/SKILL.md",
+        ".skills/wiki-dashboard/SKILL.md",
+        ".skills/wiki-dedup/SKILL.md",
+        ".skills/wiki-digest/SKILL.md",
+        ".skills/wiki-export/SKILL.md",
+        ".skills/wiki-history-ingest/SKILL.md",
+        ".skills/wiki-import/SKILL.md",
+        ".skills/wiki-ingest/SKILL.md",
+        ".skills/wiki-lint/SKILL.md",
+        ".skills/wiki-narrate/SKILL.md",
+        ".skills/wiki-query/SKILL.md",
+        ".skills/wiki-rebuild/SKILL.md",
+        ".skills/wiki-research/SKILL.md",
+        ".skills/wiki-setup/SKILL.md",
+        ".skills/wiki-stage-commit/SKILL.md",
+        ".skills/wiki-status/SKILL.md",
+        ".skills/wiki-switch/SKILL.md",
+        ".skills/wiki-synthesize/SKILL.md",
+        ".skills/wiki-update/SKILL.md"
+      ],
+      "profile": "optional",
+      "licenseDeclared": "MIT",
+      "licensePolicy": "source-license",
+      "namePrefix": "obsidian-wiki",
+      "verifiedCommit": "035dad51990666186358d9e5bfc89db81e3c0a96",
+      "description": "Approved obsidian-wiki skill source"
+    },
+    {
+      "id": "notion-cli",
+      "kind": "skill",
+      "upstream": "https://github.com/makenotion/skills",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        "skills/notion-cli/SKILL.md"
+      ],
+      "profile": "core",
+      "licenseDeclared": "MIT",
+      "licensePolicy": "source-license",
+      "namePrefix": "makenotion",
+      "verifiedCommit": "423af2bf546cd0354e5cc871017251945d9ad14f",
+      "description": "Approved notion-cli skill source"
+    },
+    {
+      "id": "notion-workflows",
+      "kind": "skill",
+      "upstream": "https://github.com/openai/skills",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        "skills/.curated/notion-knowledge-capture/SKILL.md",
+        "skills/.curated/notion-meeting-intelligence/SKILL.md",
+        "skills/.curated/notion-research-documentation/SKILL.md",
+        "skills/.curated/notion-spec-to-implementation/SKILL.md"
+      ],
+      "profile": "core",
+      "licenseDeclared": "MIT per skill LICENSE.txt",
+      "licensePolicy": "source-license",
+      "namePrefix": "openai",
+      "verifiedCommit": "49f948faa9258a0c61caceaf225e179651397431",
+      "description": "Approved notion-workflows skill source"
+    },
+    {
+      "id": "emil-animation-design",
+      "kind": "skill",
+      "upstream": "https://github.com/emilkowalski/skills",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        "skills/animation-vocabulary/SKILL.md",
+        "skills/apple-design/SKILL.md",
+        "skills/emil-design-eng/SKILL.md",
+        "skills/find-animation-opportunities/SKILL.md",
+        "skills/improve-animations/SKILL.md",
+        "skills/review-animations/SKILL.md"
+      ],
+      "profile": "core",
+      "licenseDeclared": "MIT",
+      "licensePolicy": "source-license",
+      "namePrefix": "emil",
+      "verifiedCommit": "6bf24434f7730ad169077756cf9c7cd7bd675fc6",
+      "description": "Approved emil-animation-design skill source"
+    },
+    {
+      "id": "impeccable",
+      "kind": "skill",
+      "upstream": "https://github.com/pbakaus/impeccable",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        ".agents/skills/impeccable/SKILL.md"
+      ],
+      "profile": "core",
+      "licenseDeclared": "Apache-2.0",
+      "licensePolicy": "source-license",
+      "namePrefix": "impeccable",
+      "verifiedCommit": "b906b41462c26c359e452040994685ce6d8e4008",
+      "description": "Approved impeccable skill source"
+    },
+    {
+      "id": "markdown-viewer",
+      "kind": "skill",
+      "upstream": "https://github.com/markdown-viewer/skills",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        "archimate/SKILL.md",
+        "architecture/SKILL.md",
+        "bpmn/SKILL.md",
+        "canvas/SKILL.md",
+        "cloud/SKILL.md",
+        "data-analytics/SKILL.md",
+        "graphviz/SKILL.md",
+        "infocard/SKILL.md",
+        "infographic/SKILL.md",
+        "iot/SKILL.md",
+        "mindmap/SKILL.md",
+        "network/SKILL.md",
+        "security/SKILL.md",
+        "uml/SKILL.md",
+        "vega/SKILL.md"
+      ],
+      "profile": "productivity",
+      "licenseDeclared": "GPL-3.0 declared in README; repository has no LICENSE file",
+      "licensePolicy": "upstream-only",
+      "namePrefix": "viz",
+      "verifiedCommit": "a3afd455b3ad37c0e71c05fa9407c4ec377226e3",
+      "description": "Approved markdown-viewer skill source"
+    },
+    {
+      "id": "context7",
+      "kind": "skill",
+      "upstream": "https://github.com/upstash/context7",
+      "branch": "master",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        "skills/context7-cli/SKILL.md",
+        "skills/context7-mcp/SKILL.md",
+        "skills/find-docs/SKILL.md"
+      ],
+      "profile": "runtime",
+      "licenseDeclared": "MIT",
+      "licensePolicy": "source-license",
+      "namePrefix": "context7",
+      "verifiedCommit": "23843e9ce62908896cf2dcd32cc5c03c05047416",
+      "description": "Approved context7 skill source"
+    },
+    {
+      "id": "google-workspace",
+      "kind": "skill",
+      "upstream": "https://github.com/googleworkspace/cli",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        "skills/gws-admin-reports/SKILL.md",
+        "skills/gws-calendar/SKILL.md",
+        "skills/gws-calendar-agenda/SKILL.md",
+        "skills/gws-calendar-insert/SKILL.md",
+        "skills/gws-chat/SKILL.md",
+        "skills/gws-chat-send/SKILL.md",
+        "skills/gws-classroom/SKILL.md",
+        "skills/gws-docs/SKILL.md",
+        "skills/gws-docs-write/SKILL.md",
+        "skills/gws-drive/SKILL.md",
+        "skills/gws-drive-upload/SKILL.md",
+        "skills/gws-events/SKILL.md",
+        "skills/gws-events-renew/SKILL.md",
+        "skills/gws-events-subscribe/SKILL.md",
+        "skills/gws-forms/SKILL.md",
+        "skills/gws-gmail/SKILL.md",
+        "skills/gws-gmail-forward/SKILL.md",
+        "skills/gws-gmail-read/SKILL.md",
+        "skills/gws-gmail-reply/SKILL.md",
+        "skills/gws-gmail-reply-all/SKILL.md",
+        "skills/gws-gmail-send/SKILL.md",
+        "skills/gws-gmail-triage/SKILL.md",
+        "skills/gws-gmail-watch/SKILL.md",
+        "skills/gws-keep/SKILL.md",
+        "skills/gws-meet/SKILL.md",
+        "skills/gws-modelarmor/SKILL.md",
+        "skills/gws-modelarmor-create-template/SKILL.md",
+        "skills/gws-modelarmor-sanitize-prompt/SKILL.md",
+        "skills/gws-modelarmor-sanitize-response/SKILL.md",
+        "skills/gws-people/SKILL.md",
+        "skills/gws-script/SKILL.md",
+        "skills/gws-script-push/SKILL.md",
+        "skills/gws-shared/SKILL.md",
+        "skills/gws-sheets/SKILL.md",
+        "skills/gws-sheets-append/SKILL.md",
+        "skills/gws-sheets-read/SKILL.md",
+        "skills/gws-slides/SKILL.md",
+        "skills/gws-tasks/SKILL.md",
+        "skills/gws-workflow/SKILL.md",
+        "skills/gws-workflow-email-to-task/SKILL.md",
+        "skills/gws-workflow-file-announce/SKILL.md",
+        "skills/gws-workflow-meeting-prep/SKILL.md",
+        "skills/gws-workflow-standup-report/SKILL.md",
+        "skills/gws-workflow-weekly-digest/SKILL.md",
+        "skills/persona-content-creator/SKILL.md",
+        "skills/persona-customer-support/SKILL.md",
+        "skills/persona-event-coordinator/SKILL.md",
+        "skills/persona-exec-assistant/SKILL.md",
+        "skills/persona-hr-coordinator/SKILL.md",
+        "skills/persona-it-admin/SKILL.md",
+        "skills/persona-project-manager/SKILL.md",
+        "skills/persona-researcher/SKILL.md",
+        "skills/persona-sales-ops/SKILL.md",
+        "skills/persona-team-lead/SKILL.md",
+        "skills/recipe-backup-sheet-as-csv/SKILL.md",
+        "skills/recipe-batch-invite-to-event/SKILL.md",
+        "skills/recipe-block-focus-time/SKILL.md",
+        "skills/recipe-bulk-download-folder/SKILL.md",
+        "skills/recipe-collect-form-responses/SKILL.md",
+        "skills/recipe-compare-sheet-tabs/SKILL.md",
+        "skills/recipe-copy-sheet-for-new-month/SKILL.md",
+        "skills/recipe-create-classroom-course/SKILL.md",
+        "skills/recipe-create-doc-from-template/SKILL.md",
+        "skills/recipe-create-events-from-sheet/SKILL.md",
+        "skills/recipe-create-expense-tracker/SKILL.md",
+        "skills/recipe-create-feedback-form/SKILL.md",
+        "skills/recipe-create-gmail-filter/SKILL.md",
+        "skills/recipe-create-meet-space/SKILL.md",
+        "skills/recipe-create-presentation/SKILL.md",
+        "skills/recipe-create-shared-drive/SKILL.md",
+        "skills/recipe-create-task-list/SKILL.md",
+        "skills/recipe-create-vacation-responder/SKILL.md",
+        "skills/recipe-draft-email-from-doc/SKILL.md",
+        "skills/recipe-email-drive-link/SKILL.md",
+        "skills/recipe-find-free-time/SKILL.md",
+        "skills/recipe-find-large-files/SKILL.md",
+        "skills/recipe-forward-labeled-emails/SKILL.md",
+        "skills/recipe-generate-report-from-sheet/SKILL.md",
+        "skills/recipe-label-and-archive-emails/SKILL.md",
+        "skills/recipe-log-deal-update/SKILL.md",
+        "skills/recipe-organize-drive-folder/SKILL.md",
+        "skills/recipe-plan-weekly-schedule/SKILL.md",
+        "skills/recipe-post-mortem-setup/SKILL.md",
+        "skills/recipe-reschedule-meeting/SKILL.md",
+        "skills/recipe-review-meet-participants/SKILL.md",
+        "skills/recipe-review-overdue-tasks/SKILL.md",
+        "skills/recipe-save-email-attachments/SKILL.md",
+        "skills/recipe-save-email-to-doc/SKILL.md",
+        "skills/recipe-schedule-recurring-event/SKILL.md",
+        "skills/recipe-send-team-announcement/SKILL.md",
+        "skills/recipe-share-doc-and-notify/SKILL.md",
+        "skills/recipe-share-event-materials/SKILL.md",
+        "skills/recipe-share-folder-with-team/SKILL.md",
+        "skills/recipe-sync-contacts-to-sheet/SKILL.md",
+        "skills/recipe-watch-drive-changes/SKILL.md"
+      ],
+      "profile": "productivity",
+      "licenseDeclared": "Apache-2.0",
+      "licensePolicy": "source-license",
+      "namePrefix": "google-workspace",
+      "verifiedCommit": "a3768d0e82ad83cca2da97724e46bea4ff0e6dbd",
+      "description": "Approved google-workspace skill source"
+    },
+    {
+      "id": "vercel-academy-skills",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel-labs/academy-skills",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "includePaths": [
+        "skills/academy/SKILL.md",
+        "skills/agent-friendly-apis/SKILL.md",
+        "skills/building-agents-with-eve/SKILL.md",
+        "skills/filesystem-agents/SKILL.md",
+        "skills/python-on-vercel/SKILL.md",
+        "skills/slack-agents/SKILL.md",
+        "skills/subscription-store/SKILL.md"
+      ],
+      "excludePaths": [],
+      "profile": "core",
+      "licenseDeclared": false,
+      "licensePolicy": "upstream-only",
+      "namePrefix": "vercel-academy-skills",
+      "verifiedCommit": "38a07c710c7074aa011f026d3559e24e4c5a5ba4",
+      "description": "Official Vercel Tier A source: vercel-labs/academy-skills"
+    },
+    {
+      "id": "vercel-agent-browser",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel-labs/agent-browser",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "includePaths": [
+        "skills/agent-browser/SKILL.md"
+      ],
+      "excludePaths": [
+        "skill-data/**"
+      ],
+      "profile": "runtime",
+      "licenseDeclared": true,
+      "licensePolicy": "source-license",
+      "namePrefix": "vercel-agent-browser",
+      "verifiedCommit": "81c336c1c20b80ac648e0416a7b6e0c0ae7878bb",
+      "runtimeAdapter": "agent-browser",
+      "description": "Official Vercel Tier A source: vercel-labs/agent-browser"
+    },
+    {
+      "id": "vercel-agent-skills",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel-labs/agent-skills",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "includePaths": [
+        "skills/composition-patterns/SKILL.md",
+        "skills/deploy-to-vercel/SKILL.md",
+        "skills/react-best-practices/SKILL.md",
+        "skills/react-native-skills/SKILL.md",
+        "skills/react-view-transitions/SKILL.md",
+        "skills/vercel-cli-with-tokens/SKILL.md",
+        "skills/vercel-optimize/SKILL.md",
+        "skills/web-design-guidelines/SKILL.md",
+        "skills/writing-guidelines/SKILL.md"
+      ],
+      "excludePaths": [],
+      "profile": "core",
+      "licenseDeclared": false,
+      "licensePolicy": "upstream-only",
+      "namePrefix": "vercel-agent-skills",
+      "verifiedCommit": "f8a72b9603728bb92a217a879b7e62e43ad76c81",
+      "description": "Official Vercel Tier A source: vercel-labs/agent-skills"
+    },
+    {
+      "id": "vercel-autoship",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel-labs/autoship",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "includePaths": [
+        "skills/autoship/SKILL.md"
+      ],
+      "excludePaths": [],
+      "profile": "runtime",
+      "licenseDeclared": true,
+      "licensePolicy": "source-license",
+      "namePrefix": "vercel-autoship",
+      "verifiedCommit": "6a2735fece141855e979cb29503303f54bae28c5",
+      "description": "Official Vercel Tier A source: vercel-labs/autoship"
+    },
+    {
+      "id": "vercel-before-and-after",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel-labs/before-and-after",
+      "branch": "main",
+      "contentRoots": [
+        "skill"
+      ],
+      "includePaths": [
+        "skill/SKILL.md"
+      ],
+      "excludePaths": [],
+      "profile": "core",
+      "licenseDeclared": true,
+      "licensePolicy": "source-license",
+      "namePrefix": "vercel-before-and-after",
+      "verifiedCommit": "178594233450657b198b965635b3bba443bf9129",
+      "description": "Official Vercel Tier A source: vercel-labs/before-and-after"
+    },
+    {
+      "id": "vercel-github-tools",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel-labs/github-tools",
+      "branch": "main",
+      "contentRoots": [
+        "apps/docs/skills/github-tools-agents"
+      ],
+      "includePaths": [
+        "apps/docs/skills/github-tools-agents/SKILL.md"
+      ],
+      "excludePaths": [],
+      "profile": "core",
+      "licenseDeclared": true,
+      "licensePolicy": "source-license",
+      "namePrefix": "vercel-github-tools",
+      "verifiedCommit": "fdb5f9b74f4e80e6efbda83715a190adfbaaa642",
+      "description": "Official Vercel Tier A source: vercel-labs/github-tools"
+    },
+    {
+      "id": "vercel-konsistent",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel-labs/konsistent",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "includePaths": [
+        "skills/konsistent-config/SKILL.md",
+        "skills/konsistent-fix-violations/SKILL.md"
+      ],
+      "excludePaths": [],
+      "profile": "runtime",
+      "licenseDeclared": true,
+      "licensePolicy": "source-license",
+      "namePrefix": "vercel-konsistent",
+      "verifiedCommit": "987ca11aa94fd16bc3dbfef13ae7fdfcac8fa738",
+      "description": "Official Vercel Tier A source: vercel-labs/konsistent"
+    },
+    {
+      "id": "vercel-native",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel-labs/native",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "includePaths": [
+        "skills/native-sdk/SKILL.md"
+      ],
+      "excludePaths": [
+        "skill-data/**"
+      ],
+      "profile": "runtime",
+      "licenseDeclared": true,
+      "licensePolicy": "source-license",
+      "namePrefix": "vercel-native",
+      "verifiedCommit": "4be334fd40cb7927cb63d1e830824f589c253684",
+      "description": "Official Vercel Tier A source: vercel-labs/native"
+    },
+    {
+      "id": "vercel-nostics",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel-labs/nostics",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "includePaths": [
+        "skills/add-diagnostic/SKILL.md",
+        "skills/nostics/SKILL.md"
+      ],
+      "excludePaths": [
+        ".agents/**"
+      ],
+      "profile": "core",
+      "licenseDeclared": true,
+      "licensePolicy": "source-license",
+      "namePrefix": "vercel-nostics",
+      "verifiedCommit": "2080b5cb0382bfa016d63e689609edca8c5486e2",
+      "description": "Official Vercel Tier A source: vercel-labs/nostics"
+    },
+    {
+      "id": "vercel-phase",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel-labs/phase",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "includePaths": [
+        "skills/phase/SKILL.md"
+      ],
+      "excludePaths": [],
+      "profile": "core",
+      "licenseDeclared": true,
+      "licensePolicy": "source-license",
+      "namePrefix": "vercel-phase",
+      "verifiedCommit": "a021efc85ce5fa5090122e6feefd3608c707afce",
+      "description": "Official Vercel Tier A source: vercel-labs/phase"
+    },
+    {
+      "id": "vercel-geist-learning-lab",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel-labs/skill-geist-learning-labs",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "includePaths": [
+        "skills/geist-learning-lab/SKILL.md"
+      ],
+      "excludePaths": [],
+      "profile": "core",
+      "licenseDeclared": false,
+      "licensePolicy": "upstream-only",
+      "namePrefix": "vercel-geist-learning-lab",
+      "verifiedCommit": "5fb4ff07b6dd79bb19076beb67bdda6edffc6ffc",
+      "description": "Official Vercel Tier A source: vercel-labs/skill-geist-learning-labs"
+    },
+    {
+      "id": "vercel-remotion-geist",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel-labs/skill-remotion-geist",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "includePaths": [
+        "skills/create-remotion-geist/SKILL.md"
+      ],
+      "excludePaths": [],
+      "profile": "core",
+      "licenseDeclared": false,
+      "licensePolicy": "upstream-only",
+      "namePrefix": "vercel-remotion-geist",
+      "verifiedCommit": "4f7201370f10b31a4517c82619400c1acb0ed4e1",
+      "description": "Official Vercel Tier A source: vercel-labs/skill-remotion-geist"
+    },
+    {
+      "id": "vercel-skills-cli",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel-labs/skills",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "includePaths": [
+        "skills/find-skills/SKILL.md"
+      ],
+      "excludePaths": [
+        "tests/**",
+        "examples/**"
+      ],
+      "profile": "runtime",
+      "licenseDeclared": true,
+      "licensePolicy": "source-license",
+      "namePrefix": "vercel-skills-cli",
+      "verifiedCommit": "777599e1159e401b11ce4c8a57c20f09a8f1596e",
+      "description": "Official Vercel Tier A source: vercel-labs/skills"
+    },
+    {
+      "id": "vercel-slack-agent",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel-labs/slack-agent-skill",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        "SKILL.md"
+      ],
+      "excludePaths": [],
+      "profile": "core",
+      "licenseDeclared": true,
+      "licensePolicy": "source-license",
+      "namePrefix": "vercel-slack-agent",
+      "verifiedCommit": "d30f784c4b527474a417b13c69196784dcc636ee",
+      "description": "Official Vercel Tier A source: vercel-labs/slack-agent-skill"
+    },
+    {
+      "id": "vercel-kb-skills",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel-labs/vercel-kb-skills",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "includePaths": [
+        "skills/astro-webflow-to-vercel/SKILL.md",
+        "skills/nextjs-webflow-to-vercel/SKILL.md",
+        "skills/tanstack-start-cloudflare-to-vercel/SKILL.md",
+        "skills/tanstack-start-netlify-to-vercel/SKILL.md"
+      ],
+      "excludePaths": [],
+      "profile": "core",
+      "licenseDeclared": true,
+      "licensePolicy": "source-license",
+      "namePrefix": "vercel-kb-skills",
+      "verifiedCommit": "06a52cc9295a926fddae15fa0d5708e74c41b6de",
+      "description": "Official Vercel Tier A source: vercel-labs/vercel-kb-skills"
+    },
+    {
+      "id": "vercel-zero",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel-labs/zerolang",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "includePaths": [
+        "skills/zero/SKILL.md"
+      ],
+      "excludePaths": [],
+      "profile": "runtime",
+      "licenseDeclared": true,
+      "licensePolicy": "source-license",
+      "namePrefix": "vercel-zero",
+      "verifiedCommit": "afcc72da649fe4d4c670ac1489c2197d37436051",
+      "description": "Official Vercel Tier A source: vercel-labs/zerolang"
+    },
+    {
+      "id": "vercel-chat-sdk",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel/chat",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "includePaths": [
+        "skills/chat/SKILL.md"
+      ],
+      "excludePaths": [
+        "apps/docs/public/.well-known/agent-skills/**",
+        "packages/create-chat-sdk/_template/.agents/**",
+        "packages/create-chat-sdk/_template/.claude/**"
+      ],
+      "profile": "core",
+      "licenseDeclared": true,
+      "licensePolicy": "source-license",
+      "namePrefix": "vercel-chat-sdk",
+      "verifiedCommit": "d616072f451274c749b1dd309cca2124e919a9ea",
+      "description": "Official Vercel Tier A source: vercel/chat"
+    },
+    {
+      "id": "vercel-flags",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel/flags",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "includePaths": [
+        "skills/flags-sdk/SKILL.md"
+      ],
+      "excludePaths": [
+        ".agents/**",
+        ".claude/**"
+      ],
+      "profile": "core",
+      "licenseDeclared": true,
+      "licensePolicy": "source-license",
+      "namePrefix": "vercel-flags",
+      "verifiedCommit": "d7fc7e5608f2518d72546aa51580acc440adc4e2",
+      "description": "Official Vercel Tier A source: vercel/flags"
+    },
+    {
+      "id": "vercel-microfrontends",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel/microfrontends",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "includePaths": [
+        "skills/vercel-microfrontends/SKILL.md"
+      ],
+      "excludePaths": [],
+      "profile": "core",
+      "licenseDeclared": true,
+      "licensePolicy": "source-license",
+      "namePrefix": "vercel-microfrontends",
+      "verifiedCommit": "55a1af83040766e23f066c96769c29b33959b81b",
+      "description": "Official Vercel Tier A source: vercel/microfrontends"
+    },
+    {
+      "id": "vercel-sandbox",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel/sandbox",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "includePaths": [
+        "skills/sandbox/SKILL.md"
+      ],
+      "excludePaths": [],
+      "profile": "core",
+      "licenseDeclared": true,
+      "licensePolicy": "source-license",
+      "namePrefix": "vercel-sandbox",
+      "verifiedCommit": "2de1abbe2a1f54091ce61aac74effc3f55200497",
+      "description": "Official Vercel Tier A source: vercel/sandbox"
+    },
+    {
+      "id": "vercel-shop",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel/shop",
+      "branch": "main",
+      "contentRoots": [
+        "packages/plugin/skills"
+      ],
+      "includePaths": [
+        "packages/plugin/skills/build-shop/SKILL.md",
+        "packages/plugin/skills/enable-analytics/SKILL.md",
+        "packages/plugin/skills/enable-i18n/SKILL.md",
+        "packages/plugin/skills/enable-shopify-markets/SKILL.md",
+        "packages/plugin/skills/enable-shopify-menus/SKILL.md",
+        "packages/plugin/skills/init-vercel-shop/SKILL.md",
+        "packages/plugin/skills/shopify-graphql-reference/SKILL.md",
+        "packages/plugin/skills/update-shop/SKILL.md"
+      ],
+      "excludePaths": [
+        ".agents/**",
+        ".claude/**",
+        "**/fixtures/**"
+      ],
+      "profile": "core",
+      "licenseDeclared": true,
+      "licensePolicy": "source-license",
+      "namePrefix": "vercel-shop",
+      "verifiedCommit": "0bffd5ce82acf8abba5185bf9362ca9573a2381d",
+      "description": "Official Vercel Tier A source: vercel/shop"
+    },
+    {
+      "id": "vercel-plugin",
+      "kind": "skill",
+      "upstream": "https://github.com/vercel/vercel-plugin",
+      "branch": "main",
+      "contentRoots": [
+        "skills"
+      ],
+      "includePaths": [
+        "skills/ai-gateway/SKILL.md",
+        "skills/ai-sdk/SKILL.md",
+        "skills/auth/SKILL.md",
+        "skills/bootstrap/SKILL.md",
+        "skills/cdn-caching/SKILL.md",
+        "skills/chat-sdk/SKILL.md",
+        "skills/deployments-cicd/SKILL.md",
+        "skills/env-vars/SKILL.md",
+        "skills/eve/SKILL.md",
+        "skills/knowledge-update/SKILL.md",
+        "skills/marketplace/SKILL.md",
+        "skills/microfrontends/SKILL.md",
+        "skills/next-cache-components/SKILL.md",
+        "skills/next-forge/SKILL.md",
+        "skills/next-upgrade/SKILL.md",
+        "skills/nextjs/SKILL.md",
+        "skills/react-best-practices/SKILL.md",
+        "skills/routing-middleware/SKILL.md",
+        "skills/runtime-cache/SKILL.md",
+        "skills/shadcn/SKILL.md",
+        "skills/turbopack/SKILL.md",
+        "skills/vercel-agent/SKILL.md",
+        "skills/vercel-cli/SKILL.md",
+        "skills/vercel-connect/SKILL.md",
+        "skills/vercel-firewall/SKILL.md",
+        "skills/vercel-functions/SKILL.md",
+        "skills/vercel-sandbox/SKILL.md",
+        "skills/vercel-storage/SKILL.md",
+        "skills/verification/SKILL.md",
+        "skills/workflow/SKILL.md"
+      ],
+      "excludePaths": [
+        "skills/*/upstream/**",
+        ".agents/**",
+        ".claude/**",
+        "tests/**"
+      ],
+      "profile": "runtime",
+      "licenseDeclared": true,
+      "licensePolicy": "source-license",
+      "namePrefix": "vercel-plugin",
+      "verifiedCommit": "19606ac163fef2f8f967fa14ae13522d68efeccd",
+      "description": "Official Vercel Tier A source: vercel/vercel-plugin"
+    },
+    {
+      "id": "simonw-skills",
+      "kind": "skill",
+      "upstream": "https://github.com/simonw/skills",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        "cogapp-markdown/SKILL.md",
+        "setup-to-pyproject/SKILL.md",
+        "upgrade-actions/SKILL.md",
+        "uv-tdd/SKILL.md"
+      ],
+      "profile": "unlicensed",
+      "licenseDeclared": null,
+      "licensePolicy": "upstream-only",
+      "namePrefix": "simonw-skills",
+      "verifiedCommit": "a6579982ed89adabb9b72ddaad0cf854e8e2218b",
+      "requiresExplicitOptIn": true,
+      "description": "Direct-upstream unlicensed opt-in: simonw-skills"
+    },
+    {
+      "id": "firecrawl-cli",
+      "kind": "skill",
+      "upstream": "https://github.com/firecrawl/cli",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        "skills/firecrawl-agent/SKILL.md",
+        "skills/firecrawl-cli/SKILL.md",
+        "skills/firecrawl-crawl/SKILL.md",
+        "skills/firecrawl-download/SKILL.md",
+        "skills/firecrawl-interact/SKILL.md",
+        "skills/firecrawl-map/SKILL.md",
+        "skills/firecrawl-monitor/SKILL.md",
+        "skills/firecrawl-parse/SKILL.md",
+        "skills/firecrawl-scrape/SKILL.md",
+        "skills/firecrawl-search/SKILL.md"
+      ],
+      "profile": "unlicensed",
+      "licenseDeclared": null,
+      "licensePolicy": "upstream-only",
+      "namePrefix": "firecrawl-cli",
+      "verifiedCommit": "6c50c5d773fffb7ad30d9d4547ef222bb06d2bec",
+      "requiresExplicitOptIn": true,
+      "description": "Direct-upstream unlicensed opt-in: firecrawl-cli"
+    },
+    {
+      "id": "apify-agent-skills",
+      "kind": "skill",
+      "upstream": "https://github.com/apify/agent-skills",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        "skills/apify-actor-development/SKILL.md",
+        "skills/apify-actorization/SKILL.md",
+        "skills/apify-generate-output-schema/SKILL.md",
+        "skills/apify-sdk-integration/SKILL.md",
+        "skills/apify-ultimate-scraper/SKILL.md"
+      ],
+      "profile": "unlicensed",
+      "licenseDeclared": null,
+      "licensePolicy": "upstream-only",
+      "namePrefix": "apify-agent-skills",
+      "verifiedCommit": "7eb62968907e8d9d722f5b139998963cd81c8351",
+      "requiresExplicitOptIn": true,
+      "description": "Direct-upstream unlicensed opt-in: apify-agent-skills"
+    },
+    {
+      "id": "grandamenium-dream-skill",
+      "kind": "skill",
+      "upstream": "https://github.com/grandamenium/dream-skill",
+      "branch": "main",
+      "contentRoots": [
+        "."
+      ],
+      "includePaths": [
+        "SKILL.md"
+      ],
+      "profile": "unlicensed",
+      "licenseDeclared": null,
+      "licensePolicy": "upstream-only",
+      "namePrefix": "grandamenium-dream-skill",
+      "verifiedCommit": "228634143517906e3407ecec827890aaf70d5a97",
+      "requiresExplicitOptIn": true,
+      "description": "Direct-upstream unlicensed opt-in: grandamenium-dream-skill"
+    }
+  ],
+  "runtimes": [
+    { "id": "graphify", "sourceId": "graphify", "licenseDeclared": "MIT" },
+    { "id": "gstack", "sourceId": "gstack", "licenseDeclared": "MIT" },
+    { "id": "gbrain", "sourceId": "gbrain", "licenseDeclared": "MIT" },
+    { "id": "lark-cli", "sourceId": "lark-cli", "licenseDeclared": "MIT" },
+    { "id": "oh-my-hermes", "sourceId": "rlaope-oh-my-hermes", "licenseDeclared": "MIT" },
+    { "id": "agent-browser", "sourceId": "vercel-agent-browser", "licenseDeclared": "Apache-2.0" },
+    { "id": "fibery-remote-mcp", "upstream": "https://mcp.fibery.io/mcp", "licenseDeclared": "service" },
+    { "id": "dreaming", "upstream": "https://clawhub.ai/briancolinger/dreaming", "version": "1.0.2", "licenseDeclared": null, "requiresExplicitOptIn": true }
+  ]
+}
