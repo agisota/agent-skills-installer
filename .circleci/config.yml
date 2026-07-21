@@ -80,9 +80,9 @@ jobs:
             HOME="$test_home" ./install.sh --agent omp --skills --locked --only thinking-partner
             test -L "$test_home/.agents/skills/thinking-partner"
             npm install --prefix "$sdk_root" --ignore-scripts --no-audit --no-fund @oh-my-pi/pi-coding-agent@17.0.5
-            discovery=$(HOME="$test_home" \
-              OMP_SMOKE_SDK="$sdk_root/node_modules/@oh-my-pi/pi-coding-agent/src/sdk.ts" \
-              node scripts/verify-omp.mjs)
+            export OMP_SMOKE_SDK="$sdk_root/node_modules/@oh-my-pi/pi-coding-agent/src/sdk.ts"
+            test -f "$OMP_SMOKE_SDK"
+            discovery=$(HOME="$test_home" node scripts/verify-omp.mjs)
             printf '%s\n' "$discovery"
             printf '%s\n' "$discovery" | grep -qx 'OMP_DISCOVERY_OK 1'
 
