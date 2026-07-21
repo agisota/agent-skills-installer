@@ -89,13 +89,30 @@ run_job() {
       --after "$fresh_lock" \
       --report-dir "$report" || return $?
     if [ ! -f "$report/skill-update.json" ]; then return 3; fi
-    cp "$fresh_lock" "$checkout/skills.lock.json" || return $?
-    bash "$checkout/install.sh" \
-      --agent omp \
-      --skills \
-      --locked \
-      --profiles core,runtime,productivity,optional,unlicensed \
-      --include-unlicensed || return $?
+    skill_changes=$(node -e 'const r=require(process.argv[1]); process.stdout.write(String(r.counts.skills))' "$report/skill-update.json") || return $?
+    if [ "$skill_changes" -gt 0 ]; then
+      cp "$fresh_lock" "$checkout/skills.lock.json" || return $?
+      requires_full=$(node -e 'const r=require(process.argv[1]); process.stdout.write(String(r.requiresFullReconcile))' "$report/skill-update.json") || return $?
+      if [ "$requires_full" = "true" ]; then
+        bash "$checkout/install.sh" \
+          --agent omp \
+          --skills \
+          --locked \
+          --profiles core,runtime,productivity,optional,unlicensed \
+          --include-unlicensed || return $?
+      else
+        impacted_sources=$(node -e 'const r=require(process.argv[1]); process.stdout.write(r.impactedSourceIds.join(","))' "$report/skill-update.json") || return $?
+        bash "$checkout/install.sh" \
+          --agent omp \
+          --skills \
+          --locked \
+          --profiles core,runtime,productivity,optional,unlicensed \
+          --include-unlicensed \
+          --only "$impacted_sources" || return $?
+      fi
+    else
+      echo "INSTALL_SKIPPED skill_changes=0"
+    fi
     baseline_next="$job_state/last-lock.json.next-$$"
     cp "$fresh_lock" "$baseline_next" || return $?
     mv "$baseline_next" "$job_state/last-lock.json" || return $?

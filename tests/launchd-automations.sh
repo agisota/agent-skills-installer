@@ -84,6 +84,7 @@ PATH="$fake_bin:$PATH" \
 test -L "$state_root/daily-upstream-update/latest"
 test -f "$state_root/daily-upstream-update/latest/skill-update.json"
 test "$(wc -l <"$update_log" | tr -d ' ')" = "1"
+grep -q -- '--only fixture' "$update_log"
 first_latest=$(readlink "$state_root/daily-upstream-update/latest")
 
 PATH="$fake_bin:$PATH" \
@@ -96,5 +97,20 @@ PATH="$fake_bin:$PATH" \
 grep -q 'SCHEDULED_JOB_UNCHANGED' "$test_home/update-second.stdout"
 test "$(wc -l <"$update_log" | tr -d ' ')" = "1"
 test "$(readlink "$state_root/daily-upstream-update/latest")" = "$first_latest"
+
+cat >"$fixture_fresh" <<'EOF'
+{"schemaVersion":1,"generatedAt":"2026-07-22T00:00:00Z","sources":[{"id":"fixture","commit":"cccccccccccccccccccccccccccccccccccccccc"}],"skills":[{"sourceId":"fixture","name":"fixture-skill","skillSha256":"2222222222222222222222222222222222222222222222222222222222222222","profile":"core"}]}
+EOF
+PATH="$fake_bin:$PATH" \
+  AGENT_SKILLS_AUTOMATION_STATE="$state_root" \
+  AGENT_SKILLS_INSTALLER_REPOSITORY="$fixture_repo" \
+  FIXTURE_FRESH_LOCK="$fixture_fresh" \
+  UPDATE_INSTALL_LOG="$update_log" \
+  "$repo_root/scripts/run-scheduled-job.sh" daily-upstream-update \
+  >"$test_home/update-source-only.stdout"
+test "$(wc -l <"$update_log" | tr -d ' ')" = "1"
+test "$(readlink "$state_root/daily-upstream-update/latest")" != "$first_latest"
+node -e 'const r=require(process.argv[1]); if (r.counts.sources !== 1 || r.counts.skills !== 0) process.exit(1)' \
+  "$state_root/daily-upstream-update/latest/skill-update.json"
 
 echo "LAUNCHD_AUTOMATIONS_TEST_OK"

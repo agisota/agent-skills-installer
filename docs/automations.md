@@ -33,6 +33,11 @@ launchctl print "gui/$(id -u)/io.agisota.agent-skills-installer.daily-license-mo
 сохраняет `skill-update.json` и `skill-update.md` только при изменении source
 commit, skill hash, profile или license policy.
 
+Updater работает селективно: source-only commit change обновляет baseline и
+отчёт без reinstall; изменение skill content устанавливает только перечисленные
+`impactedSourceIds`. Полная reconciliation выполняется лишь при удалении skill,
+когда требуется убрать старую managed-ссылку.
+
 ## Контракты
 
 ```bash

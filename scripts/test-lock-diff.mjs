@@ -41,6 +41,7 @@ assert.equal(json.changed, true);
 assert.equal(json.sources.updated.length, 1);
 assert.equal(json.skills.added.length, 1);
 assert.equal(json.skills.updated.length, 1);
+assert.deepEqual(json.impactedSourceIds, ["source-a"]);
 assert.match(await readFile(join(report, "skill-update.md"), "utf8"), /source-a/);
 
 console.log("LOCK_DIFF_TEST_OK unchanged=no-report changed=reported");

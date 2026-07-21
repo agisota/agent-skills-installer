@@ -47,6 +47,18 @@ const sources = compare(before.sources, after.sources, "id", ["commit", "license
 const skills = compare(before.skills, after.skills, "name", ["sourceId", "path", "skillSha256", "profile", "licensePolicy"]);
 const sourceChanges = sources.added.length + sources.removed.length + sources.updated.length;
 const skillChanges = skills.added.length + skills.removed.length + skills.updated.length;
+const beforeSkills = mapBy(before.skills, "name");
+const afterSkills = mapBy(after.skills, "name");
+const impactedSourceIds = new Set();
+for (const name of [...skills.added, ...skills.removed, ...skills.updated.map(item => item.name)]) {
+  const oldSource = beforeSkills.get(name)?.sourceId;
+  const newSource = afterSkills.get(name)?.sourceId;
+  if (oldSource) impactedSourceIds.add(oldSource);
+  if (newSource) impactedSourceIds.add(newSource);
+}
+const sortedImpactedSourceIds = [...impactedSourceIds].sort();
+const afterSourceIds = new Set((after.sources || []).map(source => source.id));
+const requiresFullReconcile = skills.removed.length > 0 || sortedImpactedSourceIds.some(id => !afterSourceIds.has(id));
 
 if (sourceChanges === 0 && skillChanges === 0) {
   console.log("LOCK_UNCHANGED");
@@ -61,6 +73,8 @@ const report = {
   after: afterPath,
   sources,
   skills,
+  impactedSourceIds: sortedImpactedSourceIds,
+  requiresFullReconcile,
   counts: { sources: sourceChanges, skills: skillChanges },
 };
 const lines = [
