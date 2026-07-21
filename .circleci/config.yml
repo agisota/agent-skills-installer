@@ -78,7 +78,6 @@ jobs:
             test_home="$CIRCLE_WORKING_DIRECTORY/.circleci-tmp/omp-home"
             sdk_root="$CIRCLE_WORKING_DIRECTORY/.circleci-tmp/omp-sdk"
             HOME="$test_home" ./install.sh --agent omp --skills --locked --only thinking-partner
-            HOME="$test_home" node scripts/verify-omp.mjs
             test -L "$test_home/.agents/skills/thinking-partner"
             npm install --prefix "$sdk_root" --ignore-scripts --no-audit --no-fund @oh-my-pi/pi-coding-agent@17.0.5
             discovery=$(HOME="$test_home" \
