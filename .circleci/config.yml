@@ -1,11 +1,34 @@
 version: 2.1
 
+parameters:
+  verify_revision:
+    type: string
+    default: ""
+
+commands:
+  checkout-source:
+    steps:
+      - run:
+          name: Checkout exact revision over public HTTPS
+          command: |
+            requested='<< pipeline.parameters.verify_revision >>'
+            revision="$CIRCLE_SHA1"
+            if [ -n "$requested" ]; then
+              printf '%s' "$requested" | grep -Eq '^[0-9a-f]{40}$'
+              revision="$requested"
+            fi
+            git clone --quiet --filter=blob:none --no-checkout \
+              https://github.com/agisota/agent-skills-installer.git .
+            git checkout --quiet --detach "$revision"
+            test "$(git rev-parse HEAD)" = "$revision"
+            echo "VERIFIED_REVISION=$revision"
+
 jobs:
   check:
     docker:
       - image: cimg/node:22.14
     steps:
-      - checkout
+      - checkout-source
       - run:
           name: Install shellcheck
           command: |
@@ -22,6 +45,10 @@ jobs:
             node --check scripts/sync-upstreams.mjs
             node --check scripts/catalog-policy.mjs
             node --check scripts/install-utils.mjs
+            node --check scripts/installer-store.mjs
+            node --check scripts/skill-frontmatter-doctor.mjs
+            node --check scripts/dedupe-skill-roots.mjs
+            node --check scripts/cli-runtime-smoke.mjs
             node --check scripts/install-omp.mjs
             node --check scripts/install-runtimes.mjs
             node --check scripts/license-monitor.mjs
@@ -33,9 +60,14 @@ jobs:
             node scripts/test-policy.mjs
             node scripts/test-catalog.mjs
             node scripts/test-license-monitor.mjs
+            node scripts/test-lock-diff.mjs
+            node scripts/test-installer-store.mjs
+            node scripts/test-skill-frontmatter-doctor.mjs
+            node scripts/test-dedupe-skill-roots.mjs
             node scripts/test-runtime-smoke.mjs
             node scripts/test-release.mjs
             bash tests/bootstrap-checksum.sh
+            bash tests/installer-stdin.sh
             bash tests/launchd-automations.sh
             ./install.sh --list
             ./install.sh --agent omp --skills --locked --only thinking-partner --dry-run
@@ -78,7 +110,7 @@ jobs:
       - image: oven/bun:1.3.14
     resource_class: large
     steps:
-      - checkout
+      - checkout-source
       - run:
           name: Locked GStack and real Chromium smoke
           command: bun scripts/runtime-smoke.mjs --output-dir /tmp/gstack-runtime-smoke
@@ -91,7 +123,7 @@ jobs:
     docker:
       - image: cimg/node:22.14
     steps:
-      - checkout
+      - checkout-source
       - run:
           name: Refresh upstream license evidence
           command: node scripts/sync-upstreams.mjs --output-dir /tmp/upstream-sync
