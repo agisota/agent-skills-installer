@@ -9,9 +9,9 @@ CircleCI / launchd / GitHub Actions / GitLab / Harness
                     ▼
              provider-neutral scripts
                     │
-      ┌─────────────┼─────────────┐
-      ▼             ▼             ▼
- mise run check  runtime-smoke  license-monitor
+      ┌─────────────┼─────────────┬─────────────────┐
+      ▼             ▼             ▼                 ▼
+ mise run check  runtime-smoke  license-monitor  lock-diff + install
 ```
 
 ## Локальный fallback для macOS
@@ -21,13 +21,17 @@ CircleCI / launchd / GitHub Actions / GitLab / Harness
 ./scripts/install-launchd.sh
 
 launchctl print "gui/$(id -u)/io.agisota.agent-skills-installer.weekly-gstack-smoke"
+launchctl print "gui/$(id -u)/io.agisota.agent-skills-installer.daily-upstream-update"
 launchctl print "gui/$(id -u)/io.agisota.agent-skills-installer.daily-license-monitor"
 ```
 
 Каждый job клонирует свежий `main` во временный каталог, пишет tested commit в
 отчёт и не изменяет пользовательский checkout. Одновременный повторный запуск
 пропускается через atomic directory lock. Уведомление Notification Center
-отправляется только для нового license-risk или технической ошибки.
+отправляется только для реального upstream-изменения, нового license-risk или
+технической ошибки. `daily-upstream-update` игнорирует timestamp-only изменения,
+сохраняет `skill-update.json` и `skill-update.md` только при изменении source
+commit, skill hash, profile или license policy.
 
 ## Контракты
 
@@ -38,6 +42,10 @@ node scripts/license-monitor.mjs \
   --lock skills.lock.json \
   --baseline license-baseline.json \
   --report-dir /tmp/license-monitor
+node scripts/lock-diff.mjs \
+  --before skills.lock.json \
+  --after /tmp/fresh-lock.json \
+  --report-dir /tmp/skill-update
 ```
 
 Exit codes license monitor:

@@ -3,8 +3,8 @@ set -euo pipefail
 
 job="${1:-}"
 case "$job" in
-  weekly-gstack-smoke|daily-license-monitor) ;;
-  *) echo "error: expected weekly-gstack-smoke or daily-license-monitor" >&2; exit 2;;
+  weekly-gstack-smoke|daily-upstream-update|daily-license-monitor) ;;
+  *) echo "error: expected weekly-gstack-smoke, daily-upstream-update, or daily-license-monitor" >&2; exit 2;;
 esac
 
 repository="${AGENT_SKILLS_INSTALLER_REPOSITORY:-https://github.com/agisota/agent-skills-installer.git}"
@@ -71,13 +71,34 @@ run_job() {
     node "$checkout/scripts/runtime-smoke.mjs" \
       --lock "$checkout/skills.lock.json" \
       --output-dir "$report" || return $?
-  else
+  elif [ "$job" = "daily-license-monitor" ]; then
     mkdir -p "$work/sync" || return $?
     node "$checkout/scripts/sync-upstreams.mjs" --output-dir "$work/sync" || return $?
     node "$checkout/scripts/license-monitor.mjs" \
       --lock "$work/sync/skills.lock.json" \
       --baseline "$checkout/license-baseline.json" \
       --report-dir "$report" || return $?
+  else
+    mkdir -p "$work/sync" || return $?
+    node "$checkout/scripts/sync-upstreams.mjs" --output-dir "$work/sync" || return $?
+    fresh_lock="$work/sync/skills.lock.json"
+    baseline_lock="$job_state/last-lock.json"
+    if [ ! -f "$baseline_lock" ]; then baseline_lock="$checkout/skills.lock.json"; fi
+    node "$checkout/scripts/lock-diff.mjs" \
+      --before "$baseline_lock" \
+      --after "$fresh_lock" \
+      --report-dir "$report" || return $?
+    if [ ! -f "$report/skill-update.json" ]; then return 3; fi
+    cp "$fresh_lock" "$checkout/skills.lock.json" || return $?
+    bash "$checkout/install.sh" \
+      --agent omp \
+      --skills \
+      --locked \
+      --profiles core,runtime,productivity,optional,unlicensed \
+      --include-unlicensed || return $?
+    baseline_next="$job_state/last-lock.json.next-$$"
+    cp "$fresh_lock" "$baseline_next" || return $?
+    mv "$baseline_next" "$job_state/last-lock.json" || return $?
   fi
 }
 
@@ -87,10 +108,17 @@ rc=$?
 set -e
 
 printf '%s\n' "$commit" >"$report/tested-commit.txt"
+if [ "$rc" -eq 3 ] && [ "$job" = "daily-upstream-update" ]; then
+  rm -rf "$report"
+  echo "SCHEDULED_JOB_UNCHANGED job=$job commit=$commit"
+  exit 0
+fi
 ln -sfn "$report" "$job_state/latest"
 
 if [ "$rc" -eq 2 ] && [ "$job" = "daily-license-monitor" ]; then
   notify_failure "Найден новый UNKNOWN/unlicensed источник. Отчёт сохранён."
+elif [ "$rc" -eq 0 ] && [ "$job" = "daily-upstream-update" ]; then
+  notify_failure "Скиллы обновлены. Change-only отчёт сохранён."
 elif [ "$rc" -ne 0 ]; then
   notify_failure "Scheduled check failed (exit $rc). Отчёт сохранён."
 fi

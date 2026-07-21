@@ -249,6 +249,6 @@ while IFS=$'\t' read -r id upstream; do
   if [ "$dry_run" -eq 1 ]; then
     printf 'WOULD_INSTALL %s -> %s (%s)\n' "$id" "$agent" "$upstream"
   else
-    npx -y skills add "$upstream" --skill '*' --global --agent "$agent" --yes
+    npx -y skills add "$upstream" --skill '*' --global --agent "$agent" --yes </dev/null
   fi
 done < <("$js_runtime" "$mapfile_cmd")

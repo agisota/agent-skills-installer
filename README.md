@@ -112,8 +112,10 @@ commit или содержимое изменились, workflow обновля
 ./scripts/install-launchd.sh
 ```
 
-Локальные расписания: GStack/Chromium — воскресенье в `04:17`, license monitor —
-ежедневно в `07:10` по локальному времени. Артефакты сохраняются в
+Локальные расписания: GStack/Chromium — воскресенье в `04:17`, upstream update —
+ежедневно в `06:40`, license monitor — ежедневно в `07:10` по локальному времени.
+Updater сравнивает source commits и skill hashes, переустанавливает каталог и
+создаёт JSON/Markdown-отчёт только при реальном изменении. Артефакты сохраняются в
 `~/.local/state/agent-skills-installer/automation`, логи — в
 `~/Library/Logs/agent-skills-installer`. Подробнее: [docs/automations.md](./docs/automations.md).
 
