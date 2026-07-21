@@ -10,9 +10,11 @@ HOME="$test_home" "$repo_root/scripts/install-launchd.sh" --dry-run >"$test_home
 grep -q 'weekly-gstack-smoke.*Sunday 04:17' "$test_home/dry-run.txt"
 grep -q 'daily-license-monitor.*07:10' "$test_home/dry-run.txt"
 grep -q 'daily-upstream-update.*06:40' "$test_home/dry-run.txt"
+grep -q 'daily-skill-health.*07:25' "$test_home/dry-run.txt"
 test ! -e "$test_home/Library/LaunchAgents/io.agisota.agent-skills-installer.weekly-gstack-smoke.plist"
 test ! -e "$test_home/Library/LaunchAgents/io.agisota.agent-skills-installer.daily-license-monitor.plist"
 test ! -e "$test_home/Library/LaunchAgents/io.agisota.agent-skills-installer.daily-upstream-update.plist"
+test ! -e "$test_home/Library/LaunchAgents/io.agisota.agent-skills-installer.daily-skill-health.plist"
 
 bash -n "$repo_root/scripts/install-launchd.sh"
 bash -n "$repo_root/scripts/run-scheduled-job.sh"
@@ -51,6 +53,7 @@ fixture_fresh="$test_home/fresh-lock.json"
 update_log="$test_home/update-installs.log"
 mkdir -p "$fixture_repo/scripts"
 cp "$repo_root/scripts/lock-diff.mjs" "$fixture_repo/scripts/lock-diff.mjs"
+cp "$repo_root/scripts/skill-frontmatter-doctor.mjs" "$fixture_repo/scripts/skill-frontmatter-doctor.mjs"
 cat >"$fixture_repo/scripts/sync-upstreams.mjs" <<'EOF'
 import { copyFile, mkdir } from "node:fs/promises";
 const outputIndex = process.argv.indexOf("--output-dir") + 1;
@@ -112,5 +115,26 @@ test "$(wc -l <"$update_log" | tr -d ' ')" = "1"
 test "$(readlink "$state_root/daily-upstream-update/latest")" != "$first_latest"
 node -e 'const r=require(process.argv[1]); if (r.counts.sources !== 1 || r.counts.skills !== 0) process.exit(1)' \
   "$state_root/daily-upstream-update/latest/skill-update.json"
+
+sql_skills="$test_home/sql-plugin/skills"
+mkdir -p "$sql_skills/query-plan-advisor"
+printf '# Query plan advisor\n\nUse this skill to inspect SQL plans.\n' >"$sql_skills/query-plan-advisor/SKILL.md"
+PATH="$fake_bin:$PATH" \
+  AGENT_SKILLS_AUTOMATION_STATE="$state_root" \
+  AGENT_SKILLS_INSTALLER_REPOSITORY="$fixture_repo" \
+  AGENT_SKILLS_SQL_PLUGIN_ROOT="$sql_skills" \
+  "$repo_root/scripts/run-scheduled-job.sh" daily-skill-health \
+  >"$test_home/health-first.stdout"
+grep -q '^---' "$sql_skills/query-plan-advisor/SKILL.md"
+test -f "$state_root/daily-skill-health/latest/skill-health.json"
+health_latest=$(readlink "$state_root/daily-skill-health/latest")
+PATH="$fake_bin:$PATH" \
+  AGENT_SKILLS_AUTOMATION_STATE="$state_root" \
+  AGENT_SKILLS_INSTALLER_REPOSITORY="$fixture_repo" \
+  AGENT_SKILLS_SQL_PLUGIN_ROOT="$sql_skills" \
+  "$repo_root/scripts/run-scheduled-job.sh" daily-skill-health \
+  >"$test_home/health-second.stdout"
+grep -q 'SCHEDULED_JOB_UNCHANGED' "$test_home/health-second.stdout"
+test "$(readlink "$state_root/daily-skill-health/latest")" = "$health_latest"
 
 echo "LAUNCHD_AUTOMATIONS_TEST_OK"

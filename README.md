@@ -27,6 +27,9 @@ OMP сканирует как общий каталог agent skills.
 skills.lock.json ── commit SHA + SHA-256 каждого SKILL.md
         │ install
         ▼
+~/.local/share/agent-skills-installer/checkouts/<upstream+commit-hash>/
+        │ reused by release source links
+        ▼
 ~/.local/share/agent-skills-installer/releases/<lock-id>/
         │ managed symlinks
         ▼
@@ -113,13 +116,23 @@ commit или содержимое изменились, workflow обновля
 ```
 
 Локальные расписания: GStack/Chromium — воскресенье в `04:17`, upstream update —
-ежедневно в `06:40`, license monitor — ежедневно в `07:10` по локальному времени.
+ежедневно в `06:40`, license monitor — в `07:10`, SQL skill health — в `07:25`
+по локальному времени.
 Updater сравнивает source commits и skill hashes, переустанавливает каталог и
 создаёт JSON/Markdown-отчёт только при реальном изменении. Source-only изменения
 не запускают reinstall; при изменении skill content обновляются только затронутые
 источники. Артефакты сохраняются в
 `~/.local/state/agent-skills-installer/automation`, логи — в
 `~/Library/Logs/agent-skills-installer`. Подробнее: [docs/automations.md](./docs/automations.md).
+
+Перед загрузкой installer требует минимум 1 GiB свободного места, повторно
+использует immutable checkout для одинаковых `upstream + commit` и оставляет
+только два последних неактивных релиза. Пороги задаются через
+`AGENT_SKILLS_MIN_FREE_BYTES` и `AGENT_SKILLS_RELEASE_KEEP`.
+
+Четвёртая локальная automation ежедневно в `07:25` проверяет SQL performance
+plugin и backup-first восстанавливает только отсутствующий YAML frontmatter.
+Без изменений отчёт и уведомление не создаются.
 
 ## Immutable releases
 
@@ -143,6 +156,7 @@ curl -fsSL https://raw.githubusercontent.com/agisota/agent-skills-installer/vX.Y
 ```bash
 mise run sync
 mise run check
+mise run cli-runtime-smoke
 ```
 
 Без `mise`:

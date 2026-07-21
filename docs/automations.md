@@ -23,6 +23,7 @@ CircleCI / launchd / GitHub Actions / GitLab / Harness
 launchctl print "gui/$(id -u)/io.agisota.agent-skills-installer.weekly-gstack-smoke"
 launchctl print "gui/$(id -u)/io.agisota.agent-skills-installer.daily-upstream-update"
 launchctl print "gui/$(id -u)/io.agisota.agent-skills-installer.daily-license-monitor"
+launchctl print "gui/$(id -u)/io.agisota.agent-skills-installer.daily-skill-health"
 ```
 
 Каждый job клонирует свежий `main` во временный каталог, пишет tested commit в
@@ -38,10 +39,16 @@ Updater работает селективно: source-only commit change обн�
 `impactedSourceIds`. Полная reconciliation выполняется лишь при удалении skill,
 когда требуется убрать старую managed-ссылку.
 
+`daily-skill-health` в `07:25` ищет установленную версию
+`sqlserver-postgres-performance-advisor`, восстанавливает только полностью
+отсутствующий frontmatter и сохраняет исходники в backup каталоге отчёта.
+Повторный зелёный запуск не создаёт новый отчёт и не отправляет уведомление.
+
 ## Контракты
 
 ```bash
 mise run check
+mise run cli-runtime-smoke
 node scripts/runtime-smoke.mjs --output-dir /tmp/gstack-smoke
 node scripts/license-monitor.mjs \
   --lock skills.lock.json \

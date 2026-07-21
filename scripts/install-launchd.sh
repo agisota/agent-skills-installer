@@ -17,6 +17,7 @@ runner="$libexec/run-scheduled-job.sh"
 echo "weekly-gstack-smoke: Sunday 04:17 local time"
 echo "daily-upstream-update: 06:40 local time (change-only reports)"
 echo "daily-license-monitor: 07:10 local time"
+echo "daily-skill-health: 07:25 local time (repairs missing SQL skill frontmatter)"
 echo "state: $HOME/.local/state/agent-skills-installer/automation"
 echo "logs: $logs"
 if [ "$dry_run" -eq 1 ]; then
@@ -73,5 +74,6 @@ EOF
 write_plist "io.agisota.agent-skills-installer.weekly-gstack-smoke" "weekly-gstack-smoke" 0 4 17
 write_plist "io.agisota.agent-skills-installer.daily-upstream-update" "daily-upstream-update" "" 6 40
 write_plist "io.agisota.agent-skills-installer.daily-license-monitor" "daily-license-monitor" "" 7 10
+write_plist "io.agisota.agent-skills-installer.daily-skill-health" "daily-skill-health" "" 7 25
 
-echo "LAUNCHD_AUTOMATIONS_INSTALLED jobs=3"
+echo "LAUNCHD_AUTOMATIONS_INSTALLED jobs=4"

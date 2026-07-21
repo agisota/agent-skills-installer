@@ -6,6 +6,7 @@ import { homedir } from "node:os";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { promisify } from "node:util";
 import { computeReleaseId, rewriteSkillName, selectSkills } from "./install-utils.mjs";
+import { assertFreeSpace, ensureCachedCheckout, pruneReleases } from "./installer-store.mjs";
 
 const exec = promisify(execFile);
 const argv = process.argv.slice(2);
@@ -88,6 +89,9 @@ const releaseDir = join(releasesDir, releaseId);
 const stagingDir = join(releasesDir, `.staging-${releaseId}-${process.pid}`);
 const currentLink = join(dataHome, "current");
 const managedPath = join(dataHome, "managed.json");
+const checkoutCache = join(dataHome, "checkouts");
+const minimumFreeBytes = Number(process.env.AGENT_SKILLS_MIN_FREE_BYTES || 1024 * 1024 * 1024);
+const releasesToKeep = Number(process.env.AGENT_SKILLS_RELEASE_KEEP || 2);
 
 if (dryRun) {
   process.stdout.write(`WOULD_INSTALL sources=${selectedSources.length} skills=${selectedSkills.length}\n`);
@@ -99,9 +103,7 @@ async function exists(path) {
   try { await lstat(path); return true; } catch { return false; }
 }
 
-async function cloneLocked(source) {
-  const repoDir = join(stagingDir, "sources", source.id, "repo");
-  await mkdir(dirname(repoDir), { recursive: true });
+async function cloneLocked(source, repoDir) {
   await exec("git", ["clone", "--quiet", "--depth", "1", "--filter=blob:none", "--branch", source.branch, `${source.upstream}.git`, repoDir], { maxBuffer: 16 * 1024 * 1024 });
   let head = (await exec("git", ["-C", repoDir, "rev-parse", "HEAD"])).stdout.trim();
   if (head !== source.commit) {
@@ -140,12 +142,18 @@ async function materializeAdaptedSkill(skill, content) {
 
 await mkdir(releasesDir, { recursive: true });
 if (!await exists(releaseDir)) {
+  await assertFreeSpace(dataHome, minimumFreeBytes);
   await rm(stagingDir, { recursive: true, force: true });
   await mkdir(stagingDir, { recursive: true });
   try {
     for (const source of selectedSources) {
       process.stderr.write(`[download] ${source.id}@${source.commit.slice(0, 12)}\n`);
-      await cloneLocked(source);
+      const cached = await ensureCachedCheckout({ source, cacheRoot: checkoutCache, clone: cloneLocked });
+      const cachedHead = (await exec("git", ["-C", cached, "rev-parse", "HEAD"])).stdout.trim();
+      if (cachedHead !== source.commit) fail(`cached commit mismatch for ${source.id}: expected ${source.commit}, got ${cachedHead}`);
+      const repoDir = join(stagingDir, "sources", source.id, "repo");
+      await mkdir(dirname(repoDir), { recursive: true });
+      await symlink(cached, repoDir);
     }
     for (const skill of selectedSkills) {
       const content = await validateStagedSkill(skill);
@@ -218,6 +226,13 @@ if (only.size === 0) {
 const receipt = { schemaVersion: 1, releaseId, targetDir, updatedAt: new Date().toISOString(), skills: managed.sort((a, b) => a.name.localeCompare(b.name)), collisions };
 await writeFile(managedPath, `${JSON.stringify(receipt, null, 2)}\n`);
 await writeFile(join(dataHome, "current-lock.json"), `${JSON.stringify(lock, null, 2)}\n`);
+const activeReleaseIds = new Set([releaseId]);
+for (const skill of managed) {
+  const path = relative(releasesDir, skill.target);
+  if (path && path !== ".." && !path.startsWith(`..${sep}`)) activeReleaseIds.add(path.split(sep)[0]);
+}
+const retention = await pruneReleases({ releasesDir, activeReleaseIds, keep: releasesToKeep });
 process.stdout.write(`INSTALLED sources=${selectedSources.length} updated=${selectedSkills.length} managed=${managed.length} collisions=${collisions.length} release=${releaseId}\n`);
+if (retention.removed.length) process.stdout.write(`PRUNED_RELEASES count=${retention.removed.length}\n`);
 for (const collision of collisions) process.stderr.write(`COLLISION ${collision.name}: ${collision.reason} (${collision.path})\n`);
 if (collisions.length) process.exitCode = 2;

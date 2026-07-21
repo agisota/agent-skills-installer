@@ -3,8 +3,8 @@ set -euo pipefail
 
 job="${1:-}"
 case "$job" in
-  weekly-gstack-smoke|daily-upstream-update|daily-license-monitor) ;;
-  *) echo "error: expected weekly-gstack-smoke, daily-upstream-update, or daily-license-monitor" >&2; exit 2;;
+  weekly-gstack-smoke|daily-upstream-update|daily-license-monitor|daily-skill-health) ;;
+  *) echo "error: unknown scheduled job: $job" >&2; exit 2;;
 esac
 
 repository="${AGENT_SKILLS_INSTALLER_REPOSITORY:-https://github.com/agisota/agent-skills-installer.git}"
@@ -78,6 +78,30 @@ run_job() {
       --lock "$work/sync/skills.lock.json" \
       --baseline "$checkout/license-baseline.json" \
       --report-dir "$report" || return $?
+  elif [ "$job" = "daily-skill-health" ]; then
+    plugin_root="${AGENT_SKILLS_SQL_PLUGIN_ROOT:-}"
+    if [ -z "$plugin_root" ]; then
+      plugin_cache="$HOME/.codex/plugins/cache/plugins-cli/sqlserver-postgres-performance-advisor"
+      if [ ! -d "$plugin_cache" ]; then
+        echo "SKILL_HEALTH_SKIPPED reason=sql-plugin-not-installed"
+        return 3
+      fi
+      plugin_root=$(find "$plugin_cache" \
+        -type d -path '*/plugins/sqlserver-postgres-performance-advisor/skills' -print 2>/dev/null | sort | tail -1)
+    fi
+    if [ -z "$plugin_root" ] || [ ! -d "$plugin_root" ]; then
+      echo "SKILL_HEALTH_SKIPPED reason=sql-plugin-not-installed"
+      return 3
+    fi
+    cp "$checkout/scripts/skill-frontmatter-doctor.mjs" "$work/skill-frontmatter-doctor.mjs" || return $?
+    doctor_output=$(node "$work/skill-frontmatter-doctor.mjs" \
+      --root "$plugin_root" \
+      --apply \
+      --backup-dir "$report/backups" \
+      --report "$report/skill-health.json") || return $?
+    echo "$doctor_output"
+    changes=$(printf '%s\n' "$doctor_output" | sed -n 's/.*changes=\([0-9][0-9]*\).*/\1/p')
+    if [ "${changes:-0}" -eq 0 ]; then return 3; fi
   else
     mkdir -p "$work/sync" || return $?
     node "$checkout/scripts/sync-upstreams.mjs" --output-dir "$work/sync" || return $?
@@ -125,7 +149,7 @@ rc=$?
 set -e
 
 printf '%s\n' "$commit" >"$report/tested-commit.txt"
-if [ "$rc" -eq 3 ] && [ "$job" = "daily-upstream-update" ]; then
+if [ "$rc" -eq 3 ] && { [ "$job" = "daily-upstream-update" ] || [ "$job" = "daily-skill-health" ]; }; then
   rm -rf "$report"
   echo "SCHEDULED_JOB_UNCHANGED job=$job commit=$commit"
   exit 0
@@ -136,6 +160,8 @@ if [ "$rc" -eq 2 ] && [ "$job" = "daily-license-monitor" ]; then
   notify_failure "Найден новый UNKNOWN/unlicensed источник. Отчёт сохранён."
 elif [ "$rc" -eq 0 ] && [ "$job" = "daily-upstream-update" ]; then
   notify_failure "Скиллы обновлены. Change-only отчёт сохранён."
+elif [ "$rc" -eq 0 ] && [ "$job" = "daily-skill-health" ]; then
+  notify_failure "SQL plugin skills repaired. Change-only отчёт сохранён."
 elif [ "$rc" -ne 0 ]; then
   notify_failure "Scheduled check failed (exit $rc). Отчёт сохранён."
 fi
