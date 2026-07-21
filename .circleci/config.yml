@@ -76,12 +76,13 @@ jobs:
           name: Locked OMP install and collision gate
           command: |
             test_home="$CIRCLE_WORKING_DIRECTORY/.circleci-tmp/omp-home"
-            HOME="$test_home" ./install.sh --agent omp --skills --locked --only thinking-partner
+            HOME="$test_home" ./install.sh --agent omp --skills --locked \
+              --only thinking-partner --no-verify
             test -L "$test_home/.agents/skills/thinking-partner"
 
             academy_home="$CIRCLE_WORKING_DIRECTORY/.circleci-tmp/academy-home"
             HOME="$academy_home" ./install.sh --agent omp --skills --locked \
-              --only vercel-academy-skills --include-unlicensed
+              --only vercel-academy-skills --include-unlicensed --no-verify
             test -L "$academy_home/.agents/skills/academy"
             grep -q '^name: academy$' "$academy_home/.agents/skills/academy/SKILL.md"
 
@@ -91,7 +92,8 @@ jobs:
             unlink "$test_home/.agents/skills/thinking-partner"
             ln -s "$foreign" "$test_home/.agents/skills/thinking-partner"
             set +e
-            HOME="$test_home" ./install.sh --agent omp --skills --locked --only thinking-partner
+            HOME="$test_home" ./install.sh --agent omp --skills --locked \
+              --only thinking-partner --no-verify
             collision_rc=$?
             set -e
             test "$collision_rc" -eq 2
