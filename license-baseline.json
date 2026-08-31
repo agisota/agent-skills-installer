@@ -245,7 +245,9 @@
     {
       "id": "vercel-phase",
       "upstream": "https://github.com/vercel-labs/phase",
-      "risks": []
+      "risks": [
+        "UNKNOWN"
+      ]
     },
     {
       "id": "vercel-geist-learning-lab",
